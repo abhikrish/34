@@ -2,7 +2,43 @@
 *{box-sizing:border-box}body{margin:0;background:#2a0e0a;color:#ead6ae;font:17px/1.65 Georgia,serif}button,select{font:inherit;cursor:pointer}button{background:#0d3a3a;color:#f4dfb5;border:1px solid #b28a2f;padding:9px 14px;border-radius:3px}button:disabled{opacity:.35;cursor:default}button:focus-visible,select:focus-visible{outline:3px solid #c6a25b}h1,h2,h3{line-height:1.2}h1{font-size:clamp(36px,7vw,70px);font-weight:normal}h2{font-size:clamp(25px,4vw,34px);font-weight:normal;color:#592719}h3{color:#0d3a3a}small,.eyebrow{letter-spacing:.15em;text-transform:uppercase;font-size:12px}#landing{max-width:700px;margin:30px auto;padding:clamp(20px,6vw,55px);text-align:center;border:5px double #b28a2f}#landing h1{color:#e2bd73}#poster{max-width:100%;height:auto;border:1px solid #b28a2f}#book{max-width:1180px;margin:auto;padding:12px}nav{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:12px 0}select{max-width:100%;background:#381711;color:#ead6ae;border:1px solid #b28a2f;padding:8px}#spread{display:grid;grid-template-columns:1fr 1fr;box-shadow:0 12px 40px #100604;perspective:1500px}.page{min-width:0;min-height:620px;padding:clamp(20px,4vw,45px);background:radial-gradient(ellipse at center,#f7e9c9,#e6cda0);color:#492b20;border:1px solid #a98445;position:relative;display:flex;flex-direction:column}.page:first-child{box-shadow:inset -12px 0 20px -15px #57351c}.page:nth-child(2){box-shadow:inset 12px 0 20px -15px #57351c}.page:before{content:'❦';color:#9b732c;text-align:center;font-size:26px}.page .eyebrow{color:#87602d}.page footer{margin-top:auto;padding-top:20px;text-align:center;color:#87602d;font-size:13px}.page.cover{background:#381711;color:#e2bd73;text-align:center;justify-content:center;border:5px double #b28a2f}.cover h2{color:#e2bd73;font-size:42px}.cover footer{margin-top:25px}.formula{text-align:center;color:#0d3a3a;font-size:clamp(24px,4vw,38px);margin:20px 0}.verse{white-space:pre-line;text-align:center;padding:14px 0;font-size:18px}.square{display:grid;grid-template-columns:repeat(4,1fr);gap:3px}.cell{border:1px solid #a98445;text-align:center;padding:7px 1px;background:#f7e9c9}.cell b{display:block;font-size:24px}.cell span{font-size:10px;overflow-wrap:anywhere}.cell.active{background:#0d3a3a;color:#f7e9c9}.controls{display:flex;flex-wrap:wrap;gap:5px;margin-top:12px}.controls button{font-size:12px;padding:6px 8px}.controls button[aria-pressed=true]{background:#592719}.sum{text-align:center;font-weight:bold;color:#0d3a3a}.art{width:100%;max-height:220px;margin:10px auto;display:block}.hastas{display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:14px}.hastas div{border-bottom:1px solid #b99b62;padding:4px}.turn{animation:turn .28s ease-out}@keyframes turn{from{opacity:.5;transform:rotateY(-3deg)}to{opacity:1;transform:none}}@media(max-width:700px){#spread{grid-template-columns:1fr}.page{min-height:65vh}.page:nth-child(2){display:none}nav select{width:100%;order:3}#landing{margin:12px}}@media(prefers-reduced-motion:reduce){.turn{animation:none}}
 .rosettes{width:100%;max-width:460px;margin:16px auto 8px;text-align:center}.rosettes-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;gap:clamp(8px,2vw,18px)}.rosettes-pair img{display:block;width:100%;height:auto}.rosettes figcaption{margin-top:4px;font-size:13px;color:#765224}
 .elephants{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,2vw,18px);width:100%;max-width:460px;margin:12px auto 4px;text-align:center}.elephants figure{min-width:0;margin:0}.elephants a{display:block}.elephants a:focus-visible{outline:2px solid #0d3a3a;outline-offset:3px}.elephants img{display:block;width:100%;height:auto;border:1px solid #a98445}.elephants figcaption{margin-top:6px;color:#765224;font-size:14px}
-.kolams{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:center;margin:20px 0}.kolams svg{width:100%;display:block}.kolam-result:not([hidden]){animation:turn .5s ease-out}</style></head><body><main id="landing"><div class="eyebrow">Mathematics · Dance · Devotion</div><h1 lang="sa">चौतीसा मुद्रायन्त्रम्</h1><h2 style="color:#e2bd73">The Chautisa Yantra</h2><img id="poster" src="poster.jpg" alt="The Chautisa Yantra artwork" onerror="this.hidden=true;document.getElementById('emblem').hidden=false"><div id="emblem" hidden style="font-size:100px;color:#c6a25b">३४</div><p>Thirty-four, revealed through the language of Bharatanatyam.</p><button id="open">Discover the Hidden Harmonies</button></main><main id="book" hidden><nav><button id="home">Cover artwork</button><select id="toc" aria-label="Choose chapter"></select><span id="progress"></span></nav><div id="spread" aria-live="polite"></div><nav><button id="prev">← Previous</button><button id="next">Next →</button></nav></main><script>
+.kolams{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:center;margin:20px 0}.kolams svg{width:100%;display:block}.kolam-result:not([hidden]){animation:turn .5s ease-out}
+:root{--hh-gold:#e2bd73;--hh-ink:#2a0e0a}
+html.hh-playing{overflow:hidden}
+[hidden]{display:none!important}
+.hh-preview-note{color:#dcc089;text-align:center;margin:10px 0 4px;font-size:13px}
+.hh-tools{margin-top:16px;display:flex;justify-content:center}
+.hh-replay{font-size:14px;padding:5px 11px}
+.hh-details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:clamp(8px,2vw,18px);width:100%;max-width:420px;margin:12px auto}
+.hh-details.single,.hh-details.stack{grid-template-columns:1fr}
+.hh-details.single{max-width:300px}
+.hh-details.stack{max-width:380px;gap:6px}
+.hh-details.tall{max-width:285px}
+.hh-details.qr{max-width:225px}
+.hh-detail{background-repeat:no-repeat;background-color:#37120b;border:1px solid #a98445;background-origin:border-box}
+.hh-stage{position:fixed;inset:0;z-index:40;overflow:hidden;isolation:isolate}
+.hh-bg{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,#37100c,#190705 85%)}
+.hh-stage-label{position:absolute;z-index:4;left:clamp(14px,5vw,44px);top:18px;color:var(--hh-gold);text-transform:uppercase;letter-spacing:.12em;font:12px Georgia,serif}
+.hh-skip{position:absolute;z-index:4;right:clamp(13px,5vw,44px);top:11px;background:#26100c;font:14px Georgia,serif}
+.hh-poster{position:absolute;left:50%;top:50%;width:min(calc(100vw - 46px),52svh,500px);aspect-ratio:3/4;transform:translate(-50%,-50%);box-shadow:0 14px 42px #120503}
+.hh-poster img{display:block;width:100%;height:100%}
+.hh-spark,.hh-fly{position:fixed;pointer-events:none;transform-origin:0 0}
+.hh-spark{z-index:2;box-shadow:0 0 0 1px #7d3e16,0 0 0 2px #f8d789,0 0 14px 2px #ebb94bbf;border-radius:2px}
+.hh-fly{z-index:3;display:block;max-width:none;border:1px solid #c5954f;will-change:transform,opacity}
+.hh-fly.image{object-fit:fill}
+
+#landing #poster{display:block;width:min(100%,315px,37svh);height:auto;margin:0 auto}
+.hh-key{margin:16px 0;padding:11px 9px 13px;border-block:1px solid #b4965d;background:#f8ebce}
+.hh-key h3{text-align:center;margin:0 0 .55em;font-size:18px;font-weight:normal}
+.hh-stanza{white-space:pre-line;text-align:center;line-height:1.55}
+.hh-sa{font-family:'Noto Serif Devanagari','Noto Sans Devanagari',Georgia,serif;font-size:clamp(17px,3vw,21px);color:#592719}
+.hh-en{margin-top:.65em;font-size:16px}
+.hh-tribute-verse{padding:4px 0 9px}
+.hh-tribute-verse .hh-en{border-top:1px solid #b4965d;padding-top:9px}
+.hh-wish{font-size:26px}
+.hh-birthday{text-align:center;font-size:24px}
+
+</style></head><body><main id="landing"><div class="eyebrow">Mathematics · Dance · Devotion</div><h1 lang="sa">चौतीसा मुद्रायन्त्रम्</h1><h2 style="color:#e2bd73">The Chautisa Yantra</h2><img id="poster" src="assets/reveal-poster.webp" width="1500" height="2000" alt="The Chautisa Yantra artwork" onerror="this.hidden=true;document.getElementById('emblem').hidden=false"><div id="emblem" hidden style="font-size:100px;color:#c6a25b">३४</div><p>Thirty-four, revealed through the language of Bharatanatyam.</p><button id="open">Discover the Hidden Harmonies</button></main><main id="book" hidden><nav><button id="home">Cover artwork</button><select id="toc" aria-label="Choose chapter"></select><span id="progress"></span></nav><div id="spread" aria-live="polite"></div><nav><button id="prev">← Previous</button><button id="next">Next →</button></nav></main><script>
 const nums=[7,12,1,14,2,13,8,11,16,3,10,5,9,6,15,4],names=['Patāka','Tripatāka','Ardhapatāka','Kartarīmukha','Mayūra','Ardhacandra','Arāla','Śukatuṇḍa','Muṣṭi','Śikhara','Kapittha','Kaṭakāmukha','Sūcī','Candrakalā','Padmakośa','Sarpaśīrṣa'];
 const groups={Rows:Array.from({length:4},(_,r)=>Array.from({length:4},(_,c)=>4*r+c)),Columns:Array.from({length:4},(_,c)=>Array.from({length:4},(_,r)=>4*r+c)),Diagonals:[...Array.from({length:4},(_,i)=>Array.from({length:4},(_,r)=>4*r+(i+r)%4)),...Array.from({length:4},(_,i)=>Array.from({length:4},(_,r)=>4*r+(i-r+4)%4))],Corners:[[0,3,12,15]],Centre:[[5,6,9,10]],'2×2 Squares':[0,1,2,4,6,8,9,10,3,7,11,12,13,14].map(a=>{let r=Math.floor(a/4),c=a%4;return[a,4*r+(c+1)%4,4*((r+1)%4)+c,4*((r+1)%4)+(c+1)%4]}),'Complementary Pairs':Array.from({length:8},(_,i)=>[i,8+(i%4+2)%4+4*Math.floor(i/4)])};
 const f=s=>'<div class="formula">'+s+'</div>',p=s=>'<p>'+s+'</p>',v=s=>'<div class="verse">'+s+'</div>';
@@ -22,13 +58,12 @@ return '<div><svg viewBox="0 0 '+(4*n+1)+' '+(4*n+1)+'" role="img" aria-label="'
 function animateKolams(){const root=spread.querySelector('.kolams');if(!root)return;const result=spread.querySelector('.kolam-result');let run=0;function play(){let token=++run;result.hidden=true;const paths=[...root.querySelectorAll('path')];paths.forEach(a=>{a.getAnimations().forEach(b=>b.cancel());let l=a.getTotalLength();a.style.strokeDasharray=l;a.style.strokeDashoffset=l});if(matchMedia('(prefers-reduced-motion:reduce)').matches){paths.forEach(a=>a.style.strokeDashoffset=0);result.hidden=false;return}Promise.all(paths.map((a,i)=>a.animate([{strokeDashoffset:a.getTotalLength()},{strokeDashoffset:0}],{duration:i?5200:3200,fill:'forwards',easing:'linear'}).finished)).then(()=>{if(token===run&&root.isConnected)result.hidden=false}).catch(()=>{})}spread.querySelector('.replay').onclick=play;play()}
 const pages=[
 ['','Hidden Harmonies','<div class="formula" style="color:#e2bd73;font-size:90px">३४</div><p>The Extraordinary Beauty of Thirty-Four</p><p><i>A journey through mathematics, movement, art and love.</i></p>'],
-['I · The art of thirty-four','The Ancient Yantra',p('At the Parshvanatha temple in Khajuraho, a remarkable four-by-four magic square brings sixteen numbers into harmony. Here, each number is paired with its corresponding Bharatanatyam gesture.')+'<div class="square"></div><div class="controls"></div><div class="sum"></div><div class="pairart"></div>'+p('Explore 32 distinct groups of four that sum to 34, including wraparound diagonals and squares, and eight complementary pairs that sum to 17. Tap a category again to discover its next arrangement.')],
+['I · The art of thirty-four','The Ancient Yantra',p('At the Parshvanatha temple in Khajuraho, a remarkable four-by-four magic square brings sixteen numbers into harmony. Here, each number is paired with its corresponding Bharatanatyam gesture.')+'<div class="square"></div><div class="controls"></div><div class="sum"></div><div class="pairart"></div>'+"<section class=\"hh-key\" aria-label=\"The key to the Yantra\"><h3>The shloka’s decoding key</h3><div class=\"hh-stanza hh-sa\" lang=\"sa\">मुद्राः सङ्ख्याभिरन्विताः\nचतुष्काणि समाहरेत् ।\nपङ्क्तौ स्तम्भे च कर्णेषु\nकोणे मध्ये चतुस्त्रिंशत् ॥</div><div class=\"hh-stanza hh-en\" lang=\"en\">Let each gesture be paired with its number.\nGather them in groups of four.\nIn the rows, columns and diagonals,\nat the corners and center, the sum is thirty‑four.</div></section>"+p('Explore 32 distinct groups of four that sum to 34, including wraparound diagonals and squares, and eight complementary pairs that sum to 17. Tap a category again to discover its next arrangement.')],
 ['I · The art of thirty-four','The Language of the Hands',p('The first sixteen Asamyuta Hastas follow the traditional sequence of the Abhinaya Darpana. Their numbers determine their places in the Yantra.')+'<div class="hastas">'+names.map((n,i)=>'<div>'+(i+1)+' · '+n+'</div>').join('')+'</div>'+p('A number becomes a gesture; a gesture becomes a language.')],
 ['I · The art of thirty-four','The Thirty-Fourth Karana',f('Daṇḍapakṣa · 34')+p('The golden dancers embody Daṇḍapakṣa, the thirty-fourth of the 108 karanas in the traditional Natya Shastra sequence. Here, the number becomes movement.')],
 ['I · The art of thirty-four','When Mathematics Blossoms',flowers+f('17 + 17 = 34')+p('Each golden rosette contains seventeen petals. Their equal halves echo the complementary pairs of the Yantra: eight pairs, each summing to seventeen.')],
 ['I · The art of thirty-four','The Fibonacci Elephants','<div class="elephants" role="group" aria-label="Fibonacci elephant carvings"><figure><a href="assets/fibonacci-elephant-left.png" target="_blank" rel="noopener" aria-label="View left elephant at full size (opens in a new tab)"><img src="assets/fibonacci-elephant-left.png" width="740" height="850" alt="Left gold elephant with 13 lotus buds on its saddle" decoding="async"></a><figcaption>13 lotus buds</figcaption></figure><figure><a href="assets/fibonacci-elephant-right.png" target="_blank" rel="noopener" aria-label="View right elephant at full size (opens in a new tab)"><img src="assets/fibonacci-elephant-right.png" width="740" height="850" alt="Right gold elephant with 21 lotus buds on its saddle" decoding="async"></a><figcaption>21 lotus buds</figcaption></figure></div>'+f('13 + 21 = 34')+p('The elephants carry thirteen and twenty-one ornamental motifs. These are consecutive Fibonacci numbers, each term formed by adding the preceding two.')+f('5, 8, 13, 21, 34, 55')+p('The same recurrence that generates the sequence is concealed in their ornamentation.')],
 ['I · The art of thirty-four','Three and Four',f('3 &nbsp; · &nbsp; 4')+p('The dancers flanking the Sanskrit verse gesture the two digits of thirty-four. The number is spoken without words, through the language of the hands.')],
-['I · The art of thirty-four','Two Names, One Verse',v('Let each mudra be joined with its associated number.\nGather them into groups of four.\nIn the rows, columns and diagonals,\nIn the corners and the centre, thirty-four is revealed.\nIn celebration of the beauty of your art,\nThis is my tribute to you.')+p('The first line of the Sanskrit verse conceals the name of our daughter, Samkhya, through the word saṅkhyā (number). Its final line echoes my name, Abhinandan, through abhinandanam (a tribute or felicitation). Our names frame a verse dedicated to you.')],
 ['II · Beyond the canvas','The Mathematics of Kolam',p('Beyond the artwork, the South Indian tradition of kolam offers another way to discover thirty-four. Three and five are consecutive primes. Their square dot grids contain nine and twenty-five dots.')+'<div class="kolams">'+kolam(3)+kolam(5)+'</div><div class="kolam-result" hidden>'+f('3² + 5² = 34')+'</div><button class="replay">Draw again</button>'+p('These stylized sikku-inspired designs each trace one closed, uninterrupted line around their dots.')],
 ['II · Beyond the canvas','The Sophie Germain Harmony',f('2, 3, <b>11, 23</b>, 29, 41…')+p('A Sophie Germain prime p is a prime for which 2p + 1 is also prime. Eleven and twenty-three are the third and fourth such primes.')+f('11 + 23 = 34')+f('2 × 11 + 1 = 23')+p('Their positions echo the digits of thirty-four, and the second is generated directly from the first.')],
 ['II · Beyond the canvas','The Goldbach Harmonies',v('3 + 31 = 34\n5 + 29 = 34\n11 + 23 = 34\n17 + 17 = 34')+p('These are all four unordered ways to express thirty-four as a sum of two primes. The last two connect the Sophie Germain harmony with the golden rosettes.')],
@@ -36,9 +71,157 @@ const pages=[
 ['II · Beyond the canvas','Thirty-Four in Nature and Science',f('Se · 34')+p('Selenium has atomic number thirty-four. Its name derives from Selene, the Greek personification of the Moon.')+p('In nature, Fibonacci numbers sometimes appear in spiral arrangements of leaves, seeds and flowers. Thirty-four is one of these numbers, although living patterns are not universally Fibonacci.')],
 ['III · Sacred harmonies','Beauty, Dance and Love',p('Three classical verses offer a different kind of harmony: not a mathematical proof, but a meeting of beauty, movement and devotion.')+'<h3>Saundarya Lahari 34</h3>'+v('शरीरं त्वं शम्भोः शशिमिहिरवक्षोरुहयुगं\nतवात्मानं मन्ये भगवति नवात्मानमनघम् ।\nअतश्शेषश्शेषीत्ययमुभयसाधारणतया\nस्थितः संबन्धो वां समरसपरानन्दपरयोः ॥')+p('Shiva and Shakti are inseparable, united in harmony and supreme bliss.')+'<h3>Abhinaya Darpana 34</h3>'+p('The offering of flowers honours the welfare of the patron, the protection of the performer and the teacher’s instruction.')+'<h3>Gita Govinda 1.34</h3>'+p('Jayadeva concludes Lalita Lavanga Lata with remembrance of Hari, the beauty of spring and the emotions awakened by love.')+p('<small>Verse numbering follows the cited traditional numbering and may vary by edition. Meanings are paraphrases.</small>')],
 ['IV · A personal harmony','The Birthday Harmony',f('14 December 2026')+f('12 + 14 + 2 + 6 = 34')+p('Even the date holds a harmony of its own.')],
-['IV · A personal harmony','My Tribute to You',v('कलायास्तव सौन्दर्ये\nममैतदभिनन्दनम् ॥')+p('<i>In celebration of the beauty of your art, this is my tribute to you.</i>')+'<div class="formula" style="font-size:26px">To the rhythm of my life.</div><p style="text-align:center">With Samkhya’s name woven into the opening line and mine into the closing line, this verse holds a little piece of our family.</p><p style="text-align:center;font-size:24px">Happy 34th birthday, my love.</p>']
+['IV · A personal harmony','My Tribute to You',"<div class=\"hh-tribute-verse\"><div class=\"hh-stanza hh-sa\" lang=\"sa\">मुद्राः सङ्ख्याभिरन्विताः\nचतुष्काणि समाहरेत् ।\nपङ्क्तौ स्तम्भे च कर्णेषु\nकोणे मध्ये चतुस्त्रिंशत् ॥\nप्रियङ्के दृश्यरूपेषु\nअदृश्यस्याभिनन्दनम् ॥</div><div class=\"hh-stanza hh-en\" lang=\"en\">Let each gesture be paired with its number.\nGather them in groups of four.\nIn the rows, columns and diagonals,\nat the corners and center, the sum is thirty‑four.\nPriyanka, within visible forms,\na celebration of the unseen.</div></div>"+p("Samkhya’s name is tucked into <i>saṅkhyā</i> in the opening line. The closing couplet speaks to you, Priyanka, and its last word, <i>abhinandanam</i>, echoes my name, Abhinandan.")+"<div class=\"formula hh-wish\">To the rhythm of my life.</div><p class=\"hh-birthday\">Happy 34th birthday, my love.</p>"]
 ];
 let pos=0;const mobile=()=>matchMedia('(max-width:700px)').matches,step=()=>mobile()?1:2;const spread=document.querySelector('#spread'),toc=document.querySelector('#toc');pages.forEach((p,i)=>{let o=document.createElement('option');o.value=i;o.textContent=(i?i+'. ':'')+p[1];toc.append(o)});
 function render(){spread.innerHTML=pages.slice(pos,pos+step()).map((a,j)=>'<article class="page '+(pos+j===0?'cover':'')+'"><div class="eyebrow">'+a[0]+'</div><h2>'+a[1]+'</h2>'+a[2]+'<footer>❦ &nbsp; '+(pos+j||'')+'</footer></article>').join('');spread.classList.remove('turn');void spread.offsetWidth;spread.classList.add('turn');animateKolams();toc.value=pos;document.querySelector('#progress').textContent=(pos+1)+' / '+pages.length;document.querySelector('#prev').disabled=pos===0;document.querySelector('#next').disabled=pos+step()>=pages.length;const sq=spread.querySelector('.square');if(sq){sq.innerHTML=nums.map(n=>'<div class="cell"><b>'+n+'</b><span>'+names[n-1]+'</span></div>').join('');let k='',i=0;const controls=spread.querySelector('.controls');function show(key,delta=1){i=k===key?(i+delta+groups[key].length)%groups[key].length:0;k=key;let g=groups[k][i];[...sq.children].forEach((c,j)=>c.classList.toggle('active',g.includes(j)));spread.querySelector('.sum').textContent=g.map(j=>nums[j]).join(' + ')+' = '+g.reduce((s,j)=>s+nums[j],0)+' · '+(i+1)+'/'+groups[k].length;spread.querySelector('.pairart').innerHTML=k==='Complementary Pairs'?flowers+f('17 + 17 = 34'):'';[...controls.querySelectorAll('[data-key]')].forEach(b=>b.setAttribute('aria-pressed',b.dataset.key===k))}Object.keys(groups).forEach(key=>{let b=document.createElement('button');b.textContent=key;b.dataset.key=key;b.onclick=()=>show(key);controls.append(b)});for(let d of [-1,1]){let b=document.createElement('button');b.textContent=d<0?'‹':'›';b.setAttribute('aria-label',d<0?'Previous arrangement':'Next arrangement');b.onclick=()=>show(k,d);controls.append(b)}show('Rows')}}
 function move(d){pos=Math.max(0,Math.min(pages.length-1,pos+d*step()));render()}document.querySelector('#open').onclick=()=>{document.querySelector('#landing').hidden=true;document.querySelector('#book').hidden=false;render();scrollTo(0,0)};document.querySelector('#home').onclick=()=>{document.querySelector('#book').hidden=true;document.querySelector('#landing').hidden=false};document.querySelector('#prev').onclick=()=>move(-1);document.querySelector('#next').onclick=()=>move(1);toc.onchange=()=>{pos=Number(toc.value);render()};let x=0,y=0;spread.addEventListener('touchstart',e=>{x=e.changedTouches[0].clientX;y=e.changedTouches[0].clientY},{passive:true});spread.addEventListener('touchend',e=>{let dx=e.changedTouches[0].clientX-x,dy=e.changedTouches[0].clientY-y;if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.5)move(dx<0?1:-1)},{passive:true});addEventListener('keydown',e=>{if(document.querySelector('#book').hidden||/SELECT|BUTTON/.test(e.target.tagName))return;if(e.key==='ArrowRight')move(1);if(e.key==='ArrowLeft')move(-1)});matchMedia('(max-width:700px)').addEventListener('change',render);
-</script></body></html>
+</script><div class="hh-stage" hidden aria-label="Poster reveal">
+  <div class="hh-bg" aria-hidden="true"></div>
+  <div class="hh-stage-label" aria-hidden="true">Hidden Harmonies</div>
+  <button class="hh-skip" type="button">Skip reveal</button>
+  <div class="hh-poster" aria-hidden="true"><img alt="" width="1500" height="2000"></div>
+  <div class="hh-particles" aria-hidden="true"></div>
+</div>
+
+<script>
+(() => {
+ const scenes={"1":{"name":"The Ancient Yantra","boxes":[[184,164,442,442]],"labels":["The four-by-four Yantra on the poster"],"target":".square"},"2":{"name":"The Language of the Hands","boxes":[[184,164,442,442]],"labels":["The sixteen illustrated hastas in the Yantra"]},"3":{"name":"The Thirty-Fourth Karana","boxes":[[21,306,68,129],[721,306,68,129]],"labels":["Left gold Daṇḍapakṣa dancer","Right gold Daṇḍapakṣa dancer"]},"4":{"name":"When Mathematics Blossoms","boxes":[[36,262,36,36],[736,262,36,36]],"labels":["Left seventeen-petalled rosette","Right seventeen-petalled rosette"],"target":".rosettes-pair img"},"5":{"name":"The Fibonacci Elephants","boxes":[[18,503,83,95.5],[711,503,83,95.5]],"labels":["Left elephant with thirteen lotus buds","Right elephant with twenty-one lotus buds"],"target":".elephants img"},"6":{"name":"Three and Four","boxes":[[47,683,172,294],[591,683,172,294]],"labels":["Left full-colour dancer","Right full-colour dancer"]},"14":{"name":"My Tribute to You","boxes":[[313,685,185,294]],"labels":["The final Sanskrit verse and the birthday QR on the poster"],"target":".hh-tribute-verse"}}, ASSET=window.hhAsset||((x)=>x);
+ const cover=ASSET("assets/reveal-poster.webp");
+ const root=document.querySelector("#book"),stage=document.querySelector(".hh-stage"),plate=stage.querySelector(".hh-poster"),img=plate.querySelector("img"), particles=stage.querySelector(".hh-particles"), bg=stage.querySelector(".hh-bg"), skip=stage.querySelector(".hh-skip"), stageLabel=stage.querySelector(".hh-stage-label");
+ const m=matchMedia("(prefers-reduced-motion: reduce)"), debug=new URLSearchParams(location.search).has('frames');
+ let prior=[]; try{const saved=JSON.parse(sessionStorage.getItem('hh-motion-seen')||'[]');if(Array.isArray(saved))prior=saved;}catch{}
+ const duration=1820, seen=new Set(prior);
+ img.src=cover;
+ const coverReady=img.decode().then(()=>true,()=>false);
+ let generation=0,frame=0,flight=null,scheduled=0;
+ const clamp=(t)=>Math.max(0,Math.min(1,t));
+ const part=(t,a,b)=>clamp((t-a)/(b-a));
+ const ease=(t)=>{t=clamp(t);return t<.5?4*t*t*t:1-(-2*t+2)**3/2;};
+ function detail(box,label){
+   const e=document.createElement("div");
+   e.className="hh-detail";
+   e.setAttribute("role","img");e.setAttribute("aria-label",label);
+   const [x,y,w,h]=box;
+   Object.assign(e.style,{aspectRatio:w+" / "+h,backgroundImage:'url("'+cover+'")',backgroundSize:(100*810/w)+"% "+(100*1080/h)+"%",backgroundPosition:(100*x/(810-w))+"% "+(100*y/(1080-h))+"%"});
+   return e;
+ }
+ function visibleArticles(){return [...spread.children].filter(a=>getComputedStyle(a).display!=="none")}
+ function locate(chapter){return visibleArticles().find(a=>+a.dataset.hhChapter===chapter)}
+ function setup(){
+  if(flight)finish();
+  let i=pos;
+  for(const art of spread.children){
+   const n=i++, info=scenes[n];
+   art.dataset.hhChapter=n;
+   if(!info)continue;
+   if(!info.target){
+    const row=document.createElement("div");
+    row.className="hh-details "+(info.stack?"stack":info.boxes.length===1?"single":"pair")+(n===3?" tall":"")+(n===15?" qr":"");
+    info.boxes.forEach((box,j)=>row.append(detail(box,info.labels[j])));
+    art.querySelector("h2").after(row);
+   }
+   const wrap=document.createElement("div");
+   wrap.className="hh-tools";
+   const b=document.createElement("button");b.type="button";b.className="hh-replay";b.textContent="Replay reveal";
+   b.onclick=()=>play(n,true);
+   if(m.matches)wrap.hidden=true;
+   wrap.append(b);
+   art.querySelector("footer").before(wrap);
+  }
+  cancelAnimationFrame(scheduled);
+  if(!debug)scheduled=requestAnimationFrame(()=>{if(!root.hidden&&pos>0&&scenes[pos]&&!seen.has(pos))play(pos,false);});
+ }
+ function size(el,r){Object.assign(el.style,{left:r.x+"px",top:r.y+"px",width:r.w+"px",height:r.h+"px",aspectRatio:"auto"});}
+ function finish(returnFocus=false){
+  generation++; cancelAnimationFrame(frame);frame=0;
+  if(flight){
+    for(const t of flight.targets)t.style.visibility="";
+    for(const c of flight.copy)c.style.opacity="";
+  }
+  const current=flight;
+  flight=null;stage.hidden=true;particles.replaceChildren();root.inert=false;root.style.opacity="";document.documentElement.classList.remove("hh-playing");
+  if(returnFocus&&current?.explicit)current.art.querySelector('.hh-replay')?.focus({preventScroll:true});
+  else if(returnFocus)toc.focus({preventScroll:true});
+ }
+ function start(n,explicit=false){
+   const art=locate(n), scene=scenes[n];
+   if(!art||!scene)return false;
+   window.scrollTo(0,0);
+   spread.classList.remove("turn");
+   root.inert=true;
+   document.documentElement.classList.add("hh-playing");
+   stage.hidden=false;
+   if(explicit)skip.focus({preventScroll:true});
+   const p=plate.getBoundingClientRect();
+   const targets=[...art.querySelectorAll(scene.target||".hh-detail")];
+   if(targets.length!==scene.boxes.length){finish();return false;}
+   const lowest=Math.max(...targets.map(t=>t.getBoundingClientRect().bottom));
+   if(lowest>innerHeight-16)window.scrollTo(0,lowest-innerHeight+16);
+   const copy=[...art.children].filter(x=>x.matches("p,.formula,footer,.hh-tools,.verse,.controls,.sum")), frames=[];
+   if(n===4||n===5)copy.push(...art.querySelectorAll("figcaption"));
+   for(let j=0;j<targets.length;j++){
+     const box=scene.boxes[j], [x,y,w,h]=box, tgt=targets[j], t=tgt.getBoundingClientRect();
+     const a={x:p.left+x*p.width/810,y:p.top+y*p.height/1080,w:w*p.width/810,h:h*p.height/1080};
+     // The artwork never stretches. The interactive grid crossfades once the square artwork arrives.
+     let b={x:t.left,y:t.top,w:t.width,h:t.height};
+     if(n===1||n===14){const ratio=a.w/a.h;const w=Math.min(t.width,t.height*ratio), h=w/ratio;b={x:t.left+(t.width-w)/2,y:t.top+(t.height-h)/2,w,h};}
+     if(t.bottom>innerHeight-5){
+       const k=Math.min(1,(innerHeight-30)/t.height);
+       b={x:t.left+(t.width-b.w*k)/2,y:Math.max(20,innerHeight-20-b.h*k),w:b.w*k,h:b.h*k};
+     }
+     const spark=document.createElement('div');spark.className='hh-spark';size(spark,a);
+     let fly;
+     if(tgt.tagName==='IMG'){
+       fly=document.createElement('img');fly.alt='';fly.src=tgt.currentSrc||tgt.src;fly.className='hh-fly image';
+     }else{
+       fly=detail(box,scene.labels[j]);fly.classList.add('hh-fly');
+     }
+     size(fly,a);particles.append(spark,fly);frames.push({a,b,spark,fly});
+     tgt.style.visibility="hidden";
+   }
+   flight={n,art,frames,targets,copy,explicit};
+   return true;
+ }
+ function paint(t){
+   if(!flight)return;
+   if(t>=duration){finish();return;}
+   const progress=ease(part(t,675,1460));
+   const glow=ease(part(t,175,445))*(1-ease(part(t,675,875)));
+   const dim=ease(part(t,195,570))*(1-ease(part(t,675,1300)));
+   const bright=1-.46*dim;plate.style.filter='brightness('+bright+')';
+   plate.style.opacity=1-ease(part(t,690,1380));
+   plate.style.transform='translate(-50%,-50%) scale('+(1-.06*ease(part(t,710,1380)))+')';
+   bg.style.opacity=1-ease(part(t,790,1360));skip.style.opacity=stageLabel.style.opacity=1-ease(part(t,880,1280));
+   root.style.opacity=ease(part(t,920,1500));
+   for(const c of flight.copy)c.style.opacity=ease(part(t,1380,1740));
+   for(const {a,b,spark,fly} of flight.frames){
+     spark.style.opacity=glow;
+     fly.style.opacity=ease(part(t,320,520))*(1-ease(part(t,1520,1655)));
+     fly.style.transform='translate3d('+((b.x-a.x)*progress)+'px,'+((b.y-a.y)*progress)+'px,0) scale('+(1+(b.w/a.w-1)*progress)+','+(1+(b.h/a.h-1)*progress)+')';
+   }
+   for(const tEl of flight.targets)tEl.style.visibility=t>=1520?'':'hidden';
+ }
+ async function play(n,explicit){
+    if(m.matches||(!explicit&&seen.has(n)))return;
+    if(flight)finish();
+    const g=++generation, before=locate(n);
+    if(!before||root.hidden||!await coverReady)return;
+    await Promise.all([...before.querySelectorAll(scenes[n].target||".hh-detail")].filter(e=>e.tagName==="IMG").map(e=>e.decode().catch(()=>false)));
+    if(g!==generation||before!==locate(n)||root.hidden)return;
+    if(!start(n,explicit))return;
+    seen.add(n);try{sessionStorage.setItem('hh-motion-seen',JSON.stringify([...seen]));}catch{}paint(0);
+    const t0=performance.now();
+    const loop=now=>{if(g!==generation)return;paint(now-t0);if(flight)frame=requestAnimationFrame(loop);};
+    frame=requestAnimationFrame(loop);
+ }
+ new MutationObserver(setup).observe(spread,{childList:true});
+ skip.onclick=()=>finish(true);
+ document.addEventListener('keydown',e=>{if(e.key==="Escape"&&flight)finish(true);},true);
+ addEventListener('resize',()=>{if(!debug&&flight)finish();});
+ m.addEventListener('change',e=>{if(e.matches&&flight)finish();for(const x of document.querySelectorAll(".hh-tools"))x.hidden=e.matches;});
+ if(debug)window.hhFrame=async(n,t)=>{await coverReady; if(flight?.n!==n){if(flight)finish();if(t<duration&&!start(n))throw Error('Chapter not in view');}paint(t);return !!flight;};
+})();
+
+</script>
+</body></html>
