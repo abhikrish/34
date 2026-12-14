@@ -38,7 +38,64 @@ html.hh-playing{overflow:hidden}
 .hh-wish{font-size:26px}
 .hh-birthday{text-align:center;font-size:24px}
 
-</style></head><body><main id="landing"><div class="eyebrow">Mathematics · Dance · Devotion</div><h1 lang="sa">चौतीसा मुद्रायन्त्रम्</h1><h2 style="color:#e2bd73">The Chautisa Yantra</h2><img id="poster" src="assets/reveal-poster.webp" width="1500" height="2000" alt="The Chautisa Yantra artwork" onerror="this.hidden=true;document.getElementById('emblem').hidden=false"><div id="emblem" hidden style="font-size:100px;color:#c6a25b">३४</div><p>Thirty-four, revealed through the language of Bharatanatyam.</p><button id="open">Discover the Hidden Harmonies</button></main><main id="book" hidden><nav><button id="home">Cover artwork</button><select id="toc" aria-label="Choose chapter"></select><span id="progress"></span></nav><div id="spread" aria-live="polite"></div><nav><button id="prev">← Previous</button><button id="next">Next →</button></nav></main><script>
+/* Approved Poster Hunt, isolated from the book. */
+#landing.hunt{max-width:1010px;margin:0 auto;border:0;padding:17px clamp(17px,4vw,42px) 28px;text-align:left;font-size:16px;line-height:1.45;--hunt-gold:#f1cb81;--hunt-line:#a47441;--hunt-teal:#164642}
+body:has(#landing.hunt:not([hidden])){min-height:100vh;background:radial-gradient(ellipse at center top,#512317,#210907 75%)}
+#landing.hunt button,#landing.hunt select{cursor:pointer;color:#f9e3b5;background:var(--hunt-teal);border:1px solid #aa864b;border-radius:3px;padding:8px 12px;font:inherit}
+#landing.hunt button:focus-visible,#landing.hunt select:focus-visible,#landing.hunt a:focus-visible{outline:2px solid #ffd477;outline-offset:3px}
+#landing.hunt button.secondary,#landing.hunt select{background:#32140e}
+#landing.hunt .hunt-header{text-align:center;margin:0 auto 13px}
+#landing.hunt .hunt-header .eyebrow{display:flex;gap:9px;align-items:center;justify-content:center;letter-spacing:.18em;font-size:10px;color:#e6ba73}
+#landing.hunt .hunt-header .eyebrow::before,#landing.hunt .hunt-header .eyebrow::after{content:"";width:24px;height:1px;background:var(--hunt-line)}
+#landing.hunt h1{font-weight:400;font-size:clamp(29px,6vw,52px);color:var(--hunt-gold);line-height:1.08;margin:6px 0}
+#landing.hunt .hunt-header p{margin:0;color:#e8cfaa;font-size:14px}
+#landing.hunt #open{margin-top:8px;font-size:13px;padding:6px 12px}
+#landing.hunt .layout{display:grid;gap:12px;align-items:start}
+#landing.hunt .clue{min-width:0;background:linear-gradient(124deg,#3e1b10,#34130f);border:1px solid #9c6b36;padding:12px 13px;box-shadow:0 6px 22px #15050455}
+#landing.hunt .statusline{display:flex;align-items:center;justify-content:space-between;gap:7px}
+#landing.hunt .statusline select{min-width:0;padding:6px 9px;font-size:13px}
+#landing.hunt .counter{display:flex;align-items:center;gap:5px;font-size:12px;color:#f3cf8d}
+#landing.hunt progress{width:46px;height:5px;accent-color:#e4ba78}
+#landing.hunt .clue h2{font-weight:400;font-size:18px;line-height:1.28;color:#f6dfb5;margin:9px 0 5px}
+#landing.hunt .hint{font-size:14px;color:#edd3a6;margin:.3em 0}
+#landing.hunt .status{font-size:13px;color:#d8bc8e;margin:.4em 0}
+#landing.hunt .actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:7px}
+#landing.hunt .actions button{font-size:13px;padding:6px 9px;min-height:32px}
+#landing.hunt button.poster{position:relative;width:100%;max-width:450px;display:block;margin:0 auto;border:1px solid #a97b3e;padding:0;background:#290b07;box-shadow:0 10px 28px #160604;cursor:crosshair;text-align:left}
+#landing.hunt .poster img{display:block;aspect-ratio:3/4;width:100%;height:auto}
+#landing.hunt .marks{position:absolute;inset:1px;pointer-events:none;overflow:hidden}
+#landing.hunt .mark{position:absolute;border:2px solid #ffe4a4;box-shadow:0 0 0 1px #8a5123,0 0 17px 4px #ffd776,inset 0 0 9px #ffe7b8;border-radius:3px}
+#landing.hunt .marks[data-lit="true"] .mark:first-child{box-shadow:0 0 0 1px #8a5123,0 0 17px 4px #ffd776,0 0 0 100vmax #12050542,inset 0 0 9px #ffe7b8}
+#landing.hunt .foot{display:flex;align-items:center;justify-content:space-between;gap:9px;font-size:13px}
+#landing.hunt .foot a{color:#f4d193;text-underline-offset:3px}
+#landing.hunt .foot button{font-size:13px}
+#landing.hunt .explanation{border-top:1px solid var(--hunt-line);padding-top:7px;margin-top:8px;font-size:15px;color:#f6dfb5}
+#landing.hunt .explanation strong{color:#f9d89c}
+#landing.hunt .explanation p{margin:4px 0}
+@media(min-width:720px){
+ #landing.hunt .hunt-header{margin:8px 0 19px}
+ #landing.hunt .layout{grid-template-columns:minmax(270px,440px) minmax(255px,1fr);grid-template-rows:auto 1fr;gap:14px 24px;align-items:start}
+ #landing.hunt .poster{grid-column:1;grid-row:1 / span 2}
+ #landing.hunt .clue{grid-column:2;grid-row:1;padding:19px 20px}
+ #landing.hunt .clue h2{font-size:25px;margin-top:15px}
+ #landing.hunt .foot{grid-column:2;grid-row:2;align-self:start}
+ #landing.hunt .status,#landing.hunt .foot{font-size:15px}
+ #landing.hunt .actions button{padding:6px 11px}
+}
+
+</style></head><body><main id="landing" class="hunt">
+<header class="hunt-header"><div class="eyebrow">Chautisa Yantra · Poster Hunt</div><h1>Hidden Harmonies</h1><p>Pick a clue. Tap the place you think it’s hiding.</p><button id="open" type="button">Skip hunt · Read the book</button></header>
+<div class="layout">
+<section class="clue" aria-label="Active clue">
+<div class="statusline"><select id="hunt-clue" aria-label="Choose clue"></select><div class="counter"><progress max="8" value="0" aria-label="Clues explored"></progress><span id="hunt-count">0 of 8 explored</span></div></div>
+<h2 id="hunt-prompt"></h2><p id="hunt-hint" class="hint" hidden></p><p id="hunt-status" class="status" role="status"></p>
+<div class="actions"><button id="hunt-hint-btn" class="secondary">Hint</button><button id="hunt-show" class="secondary">Show me</button><button id="hunt-next">Next clue</button></div>
+<div id="hunt-result" class="explanation" hidden></div>
+</section>
+<button class="poster" type="button" aria-label="Poster artwork. Tap where you think the clue is hidden, or press Enter to show its location."><img id="hunt-poster-img" src="assets/reveal-poster.webp" width="1500" height="2000" alt="The Chautisa Yantra birthday poster, with golden temple niches and a central grid"><span class="marks" aria-hidden="true"></span></button>
+<p id="hunt-unavailable" class="status" role="status" hidden>The poster couldn’t load. You can still use “Show me” or read the book.</p><div class="foot"><a id="hunt-read-more" href="#book">Skip hunt · Read the book</a><button id="hunt-reset" type="button" class="secondary">Start over</button></div>
+</div>
+</main><main id="book" hidden><nav><button id="home">Cover artwork</button><select id="toc" aria-label="Choose chapter"></select><span id="progress"></span></nav><div id="spread" aria-live="polite"></div><nav><button id="prev">← Previous</button><button id="next">Next →</button></nav></main><script>
 const nums=[7,12,1,14,2,13,8,11,16,3,10,5,9,6,15,4],names=['Patāka','Tripatāka','Ardhapatāka','Kartarīmukha','Mayūra','Ardhacandra','Arāla','Śukatuṇḍa','Muṣṭi','Śikhara','Kapittha','Kaṭakāmukha','Sūcī','Candrakalā','Padmakośa','Sarpaśīrṣa'];
 const groups={Rows:Array.from({length:4},(_,r)=>Array.from({length:4},(_,c)=>4*r+c)),Columns:Array.from({length:4},(_,c)=>Array.from({length:4},(_,r)=>4*r+c)),Diagonals:[...Array.from({length:4},(_,i)=>Array.from({length:4},(_,r)=>4*r+(i+r)%4)),...Array.from({length:4},(_,i)=>Array.from({length:4},(_,r)=>4*r+(i-r+4)%4))],Corners:[[0,3,12,15]],Centre:[[5,6,9,10]],'2×2 Squares':[0,1,2,4,6,8,9,10,3,7,11,12,13,14].map(a=>{let r=Math.floor(a/4),c=a%4;return[a,4*r+(c+1)%4,4*((r+1)%4)+c,4*((r+1)%4)+(c+1)%4]}),'Complementary Pairs':Array.from({length:8},(_,i)=>[i,8+(i%4+2)%4+4*Math.floor(i/4)])};
 const f=s=>'<div class="formula">'+s+'</div>',p=s=>'<p>'+s+'</p>',v=s=>'<div class="verse">'+s+'</div>';
@@ -224,4 +281,52 @@ function move(d){pos=Math.max(0,Math.min(pages.length-1,pos+d*step()));render()}
 })();
 
 </script>
-</body></html>
+<script>
+(() => {
+const root=document.querySelector('#landing.hunt');
+const clues=[
+{q:"Four at a time, in more than one direction. Where do they keep reaching the same total?",h:"Look for a pattern made of sixteen squares.",a:"The magic square",e:"Its rows, columns and diagonals all total 34.",r:[[184,164,442,442]]},
+{q:"Sixteen gestures, each with its own place in a sequence. Where do the hands gather?",h:"Tap one of the painted hands.",a:"The hastas",e:"The first sixteen single-hand gestures appear alongside their numbers in the Yantra.",r:Array.from({length:16},(_,i)=>[194+Math.floor(i%4)*108,173+Math.floor(i/4)*108,100,100])},
+{q:"Find the same moment of movement twice, high in gold.",h:"Look above the elephants.",a:"The two gold dancers",e:"They embody Daṇḍapakṣa, the thirty-fourth karaṇa.",r:[[20,300,72,140],[719,300,72,140]]},
+{q:"A matching pair, with exactly half the answer on each. Where has the number blossomed?",h:"Look over the two gold dancers’ heads.",a:"The rosettes",e:"Each has 17 petals: 17 + 17 = 34.",r:[[35,260,38,40],[736,260,38,40]]},
+{q:"Two neighbours in a counting sequence are hidden in the ornament. Where might you count them?",h:"Look for lotus buds on two saddles.",a:"The Fibonacci elephants",e:"Count 13 lotus buds on the left saddle and 21 on the right: 13 + 21 = 34.",r:[[18,503,83,96],[711,503,83,96]]},
+{q:"Two dancers give the answer digit by digit, without saying a word. Where are they?",h:"Look at the raised hands of the dancers in red and gold.",a:"Three and Four",e:"The two lower dancers show 3 and 4 with their hands.",r:[[47,683,172,294],[591,683,172,294]]},
+{q:"Three names are woven into a verse. Where would you read them?",h:"Start with the first line, then look at the final couplet.",a:"The verse",e:"Listen for the names in saṅkhyā, Priyaṅke and abhinandanam.",r:[[321,693,170,29],[321,829,168,31]]},
+{q:"One last birthday message is written in a pattern a camera can read. Where is it?",h:"Look for a lotus wreath near the foot of the poster.",a:"The birthday message",e:"The wreath frames the QR that leads to Hidden Harmonies.",r:[[331,868,148,111]]}
+];
+const sel=root.querySelector('#hunt-clue'),prompt=root.querySelector('#hunt-prompt'),hint=root.querySelector('#hunt-hint'),status=root.querySelector('#hunt-status'),result=root.querySelector('#hunt-result'),marks=root.querySelector('.marks'),poster=root.querySelector('.poster'),counter=root.querySelector('#hunt-count'),progress=root.querySelector('progress');
+let active=0,seen=new Map();try{seen=new Map(JSON.parse(sessionStorage.getItem('hh-hunt-v1')||'[]'));}catch{}
+clues.forEach((_,i)=>sel.add(new Option('Clue '+(i+1),String(i))));
+function paint(){
+ sel.value=String(active);prompt.textContent=clues[active].q;hint.hidden=true;root.querySelector('#hunt-hint-btn').textContent='Hint';
+ counter.textContent=seen.size+' of '+clues.length+' explored';progress.value=seen.size;marks.replaceChildren();marks.dataset.lit='false';result.hidden=true;status.textContent='Tap a spot on the poster.';
+ if(seen.has(active))show(seen.get(active));}
+function show(why){
+ const found=clues[active];seen.set(active,why);try{sessionStorage.setItem('hh-hunt-v1',JSON.stringify([...seen]));}catch{}
+ status.textContent=why==='found'?'You found it.':'Here’s where it’s hidden.';marks.replaceChildren();marks.dataset.lit=found.r.length<4?'true':'false';
+ for(const [x,y,w,h] of found.r){const m=document.createElement('span');m.className='mark';Object.assign(m.style,{left:x/8.1+'%',top:y/10.8+'%',width:w/8.1+'%',height:h/10.8+'%'});marks.append(m);}
+ result.innerHTML='<strong>'+found.a+'</strong><p>'+found.e+'</p>';result.hidden=false;counter.textContent=seen.size+' of '+clues.length+' explored';progress.value=seen.size;
+}
+poster.onclick=e=>{
+ if(e.detail===0){show('shown');return;}
+ const b=poster.querySelector('img').getBoundingClientRect(),x=(e.clientX-b.left)/b.width*810,y=(e.clientY-b.top)/b.height*1080;
+ const pad=Math.min(14,810/b.width*6);
+ if(clues[active].r.some(([l,t,w,h])=>x>=l-pad&&x<=l+w+pad&&y>=t-pad&&y<=t+h+pad))show('found');
+ else if(!seen.has(active))status.textContent='Not quite. Try another spot, or ask for a hint.';
+};
+sel.onchange=()=>{active=Number(sel.value);paint();};
+root.querySelector('#hunt-hint-btn').onclick=e=>{hint.textContent=clues[active].h;hint.hidden=!hint.hidden;e.currentTarget.textContent=hint.hidden?'Hint':'Hide hint';};
+root.querySelector('#hunt-show').onclick=()=>show('shown');root.querySelector('#hunt-next').onclick=()=>{active=(active+1)%clues.length;paint();};
+root.querySelector('#hunt-reset').onclick=()=>{seen.clear();active=0;try{sessionStorage.removeItem('hh-hunt-v1')}catch{}paint();};paint();
+
+ const opener=root.querySelector('#open');
+ root.querySelector('#hunt-read-more').addEventListener('click',e=>{e.preventDefault();opener.click();});
+ opener.addEventListener('click',()=>document.querySelector('#home').focus({preventScroll:true}));
+ document.querySelector('#home').addEventListener('click',()=>{scrollTo(0,0);opener.focus({preventScroll:true});});
+ const img=poster.querySelector('img');
+ const unavailable=()=>{poster.hidden=true;root.querySelector('#hunt-unavailable').hidden=false;};
+ img.addEventListener('error',unavailable);
+ if(img.complete&&!img.naturalWidth)unavailable();
+
+})();
+</script></body></html>
