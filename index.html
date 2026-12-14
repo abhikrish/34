@@ -131,7 +131,99 @@ body:has(#birthday-welcome:not([hidden])) {
 #landing.hunt .welcome-return{display:block;width:max-content;margin:0 auto 8px;font-size:12px;color:#efce9e;text-underline-offset:3px;}
 @media(min-width:720px){#landing.hunt .welcome-return{margin:0 0 7px}}
 
-</style></head><body><main id="birthday-welcome" aria-labelledby="welcome-title">
+
+#landing.hunt .hh-rounds{margin:8px 0;display:flex;gap:5px;flex-wrap:wrap;list-style:none;padding:0;}
+#landing.hunt .hh-rounds li{min-width:32px;line-height:27px;padding:0 4px;text-align:center;color:#f2d5a6;font-size:13px;border:1px solid #a8824d;border-radius:3px;}
+#landing.hunt .hh-rounds li[aria-current="step"]{outline:1px solid #f4cc81;outline-offset:1px;}
+#landing.hunt .hh-rounds li.done{background:#302722;border-color:#796751;color:#c8b9a4;}
+#landing.hunt .hh-square-verse{border:1px solid #a4744185;padding:10px 8px;margin:10px auto;text-align:center;color:#f3ddb6;}
+#landing.hunt .hh-square-verse p{margin:3px 0;line-height:1.6;}
+#landing.hunt .hh-square-verse [lang=sa]{font:17px/1.65 "Noto Serif Devanagari","Noto Sans Devanagari",Georgia,serif;}
+#landing.hunt .hh-square-verse button,#landing.hunt .hh-decode-controls button{font-size:13px;margin:4px 2px;}
+#landing.hunt .hh-square-verse .verse-en{font-size:14px;border-top:1px solid #9c7252;padding-top:6px;}
+#landing.hunt .hh-decode{background:#26120d;border:1px solid #a4744185;padding:10px;margin:9px 0;}
+#landing.hunt .hh-decode p{margin:4px 0;}
+#landing.hunt .hh-decode-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;max-width:275px;margin:9px auto;}
+#landing.hunt .hh-decode-grid button{min-height:39px;padding:4px 0;background:#421e12;}
+#landing.hunt .hh-decode-grid [aria-pressed=true]{background:#164642;box-shadow:inset 0 0 0 1px #f9d89c;}
+#landing.hunt .hh-decode-controls{display:flex;gap:6px;flex-wrap:wrap;}
+
+#landing.hunt #hh-decode{width:min(calc(100vw - 24px),500px);height:min(calc(100svh - 24px),620px);max-height:none;max-width:none;margin:auto;padding:0;background:#391a13;border:1px solid #c08e4f;color:#f5dfb7;box-shadow:0 0 0 3px #28100c,0 0 0 4px #a77641,0 16px 65px #160704;overflow:hidden;font:16px/1.42 Georgia,serif;}
+#landing.hunt #hh-decode::backdrop{background:#1c0904ba;}
+#landing.hunt #hh-decode[open]{animation:hh-square-in .2s ease-out both}
+#landing.hunt .hh-dialog-frame{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+#landing.hunt .hh-dialog-head{padding:13px 17px 11px;border-bottom:1px solid #9e71465e;background:#3c1c14}
+#landing.hunt .hh-dialog-head span{font-size:11px;text-transform:uppercase;letter-spacing:.14em;color:#d8a665;}
+#landing.hunt .hh-dialog-head h3{color:#f7d9a1;font-weight:400;font-size:clamp(23px,5vw,30px);line-height:1.14;margin:3px 0 0;}
+#landing.hunt .hh-dialog-body{padding:10px 16px 12px;overflow:auto;overscroll-behavior:contain;}
+#landing.hunt .hh-dialog-body p{margin:2px 0 7px;}
+#landing.hunt .hh-decode-grid{max-width:min(100%,260px);margin:9px auto 7px;}
+#landing.hunt .hh-decode-grid button{min-height:34px;cursor:pointer}
+#landing.hunt .hh-decode-grid button[aria-disabled=true]{cursor:default}
+#landing.hunt #hh-decode-count{min-height:2.1em;text-align:center;font-size:16px;color:#f6dda7;}
+#landing.hunt .hh-explore-intro{font-size:14px;color:#e8cba0;}
+#landing.hunt #hh-sum-groups{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0 4px;}
+#landing.hunt #hh-sum-groups button{font-size:13px;padding:5px 8px;background:#2c140e;min-height:34px;}
+#landing.hunt #hh-sum-groups button[aria-pressed=true]{background:#164642;border-color:#e0bf7c;}
+#landing.hunt #hh-sum-nav{display:flex;align-items:center;justify-content:center;gap:12px;font-size:14px;margin-top:4px;}
+#landing.hunt #hh-sum-nav button{padding:4px 9px;}
+#landing.hunt .hh-dialog-foot{display:flex;align-items:center;justify-content:space-between;gap:6px;border-top:1px solid #9e714665;padding:8px 14px;background:#3c1c14;}
+#landing.hunt .hh-dialog-foot button{font-size:13px;min-height:34px;padding:5px 8px;}
+#landing.hunt #hh-square-toast{position:fixed;left:50%;bottom:max(22px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:50;width:max-content;max-width:calc(100vw - 26px);text-align:center;padding:9px 16px;border:1px solid #c69a5c;background:#19423d;color:#ffebc0;border-radius:3px;font-size:16px;box-shadow:0 10px 40px #180804ab;animation:hh-toast-in .15s ease-out both;}
+@keyframes hh-square-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes hh-toast-in{from{opacity:0;translate:0 3px}to{opacity:1;translate:0}}
+@media(prefers-reduced-motion:reduce){#landing.hunt #hh-decode[open],#landing.hunt #hh-square-toast{animation:none}}
+
+#landing.hunt #hh-extra{width:min(calc(100vw - 24px),500px);height:min(calc(100svh - 24px),620px);max-height:none;max-width:none;margin:auto;padding:0;background:#391a13;border:1px solid #c08e4f;color:#f5dfb7;box-shadow:0 0 0 3px #28100c,0 0 0 4px #a77641,0 16px 65px #160704;overflow:hidden;font:16px/1.42 Georgia,serif;}
+#landing.hunt #hh-extra::backdrop{background:#1c0904ba;}
+#landing.hunt #hh-extra[open]{animation:hh-square-in .2s ease-out both}
+@media(prefers-reduced-motion:reduce){#landing.hunt #hh-extra[open]{animation:none}}
+#landing.hunt #hh-extra-question{color:#fdf0cd;font-size:16px;margin:9px 0;}
+#landing.hunt .hh-puzzle-illustration{margin:3px auto 7px;max-width:265px;text-align:center}
+#landing.hunt .hh-puzzle-illustration img{height:auto;width:100%;display:block;margin:auto;max-height:237px;object-fit:contain}
+#landing.hunt .hh-puzzle-illustration .hh-puzzle-crop{width:min(100%,185px);max-height:225px;background-repeat:no-repeat;display:block;margin:0 auto}
+#landing.hunt .hh-puzzle-illustration .hh-puzzle-crop[data-narrow]{width:110px;max-height:none;}
+#landing.hunt .hh-puzzle-illustration figcaption{font-size:13px;color:#e9bd79;margin:4px auto}
+#landing.hunt .hh-detail-switch{display:flex;justify-content:center;gap:6px;flex-wrap:wrap}
+#landing.hunt .hh-detail-switch button{font-size:12px;padding:5px 9px;min-height:31px}
+#landing.hunt .hh-detail-switch button[aria-pressed=true]{border-color:#f6cd86}
+#landing.hunt #hh-extra-form{display:grid;gap:6px;margin:5px 0}
+#landing.hunt #hh-extra-form .hh-guess-row{display:flex;gap:8px;align-items:end;flex-wrap:wrap}
+#landing.hunt #hh-extra-form label{display:grid;gap:3px;color:#f5d89b;font-size:13px}
+#landing.hunt #hh-extra-form input{width:72px;font:17px Georgia,serif;color:#f6dfb5;background:#29100c;border:1px solid #aa864b;border-radius:3px;padding:8px 7px}
+#landing.hunt #hh-extra-form .hh-choice{background:#2c140e;text-align:left;font-size:14px;min-height:36px;padding:6px 8px}
+#landing.hunt #hh-extra-feedback{color:#f0d197;font-size:14px;line-height:1.45;}
+#landing.hunt .hh-extra-help{display:flex;gap:7px;flex-wrap:wrap;margin-top:6px}
+#landing.hunt .hh-extra-help button{font-size:13px;padding:5px 8px;}
+#landing.hunt #hh-extra-reveal{padding:8px 10px;border:1px solid #a77641;background:#30150d}
+#landing.hunt #hh-extra-reveal p{white-space:pre-line;}
+#landing.hunt #hh-extra-reveal strong{display:block;font-size:19px;color:#f9dda2;margin-bottom:5px;}
+#landing.hunt .hh-personal-verse{font:16px/1.45 'Noto Serif Devanagari','Noto Sans Devanagari',Georgia,serif;text-align:center;margin:0 auto 6px;color:#f4dca6}
+#landing.hunt .hh-birthday-date{display:block;width:fit-content;margin:4px auto 9px;padding:4px 15px;border:1px solid #b4874d;background:#174945;color:#fce5b3;font-size:17px;}
+#landing.hunt #hh-extra-form .hh-birthday-grid{width:min(100%,245px);margin:0 auto;}
+#landing.hunt .hh-birthday-picks{text-align:center;font-size:14px;color:#f0d197;margin:1px 0;}
+#landing.hunt #hh-extra-form .hh-birthday-controls{justify-content:center;}
+#landing.hunt #hh-extra-form .hh-birthday-controls[hidden]{display:none;}
+#landing.hunt .hh-find-instruction{font-size:14px;line-height:1.43;color:#f1d9b1;margin:8px 0 9px;padding:7px 10px;border-inline-start:2px solid #c59a58;background:#2c140e;}
+#landing.hunt .hh-find-instruction strong{display:block;color:#e9bc76;font-size:11px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:2px;}
+#landing.hunt #hunt-status:empty{display:none;}
+
+#book .hh-geometry{--corner-gold:#b88232;--corner-teal:#0d5550;width:min(100%,390px);margin:10px auto 4px;text-align:center;}
+#book .hh-geometry-panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(8px,2vw,14px);}
+#book .hh-geometry-panel{min-width:0;padding:7px 2px 0;border:1px solid #b69a63;background:#fff6df7d;}
+#book .hh-geometry-label{color:#693c23;line-height:1.3;font-size:clamp(13px,2.4vw,15px);}
+#book .hh-geometry svg{display:block;width:100%;height:auto;}
+#book .hh-geometry-guide{fill:none;stroke:#b49355;stroke-width:1;stroke-dasharray:2 3;}
+#book .hh-geometry polygon{fill:#fff3d550;stroke:#704a23;stroke-width:1.7;stroke-linejoin:round;}
+#book .hh-geometry-original{fill:var(--corner-gold);stroke:#65401c;stroke-width:.85;}
+#book .hh-geometry-added{fill:var(--corner-teal);stroke:#113c30;stroke-width:.85;}
+#book .hh-geometry figcaption{display:flex;flex-wrap:wrap;justify-content:center;gap:1px 14px;margin:7px 0 1px;font-size:13px;line-height:1.5;color:#5b3820;}
+#book .hh-geometry figcaption span{display:inline-flex;align-items:center;gap:6px;}
+#book .hh-geometry figcaption i{width:7px;height:7px;display:inline-block;}
+#book .hh-geometry-bullet{background:var(--corner-gold);border:1px solid #65401c;border-radius:50%;}
+#book .hh-geometry-diamond{background:var(--corner-teal);border:1px solid #113c30;transform:rotate(45deg);}
+
+</style></head><body><main id="birthday-welcome"aria-labelledby="welcome-title">
   <div class="welcome-card">
     <div class="welcome-corner tl" aria-hidden="true"></div><div class="welcome-corner tr" aria-hidden="true"></div>
     <div class="welcome-corner bl" aria-hidden="true"></div><div class="welcome-corner br" aria-hidden="true"></div>
@@ -158,7 +250,63 @@ body:has(#birthday-welcome:not([hidden])) {
 <div class="layout">
 <section class="clue" aria-label="Active clue">
 <div class="statusline"><span id="hunt-clue-number" class="clue-number" aria-live="polite">Clue 1 of 7</span><div class="counter"><progress max="7" value="0" aria-label="Clues explored"></progress><span id="hunt-count">0 of 7 explored</span></div></div>
-<h2 id="hunt-prompt"></h2><p id="hunt-hint" class="hint" hidden></p><p id="hunt-status" class="status" role="status"></p>
+<ol class="hh-rounds" id="hh-rounds" aria-label="Clue progress"></ol><h2 id="hunt-prompt"></h2><p class="hh-find-instruction" id="hh-find-instruction"><strong>1 · Find it</strong>Tap or click the spot on the poster that matches this clue.</p>
+<div class="hh-square-verse" id="hh-square-verse" hidden>
+ <p lang="sa">मुद्राः सङ्ख्याभिरन्विताः<br>चतुष्काणि समाहरेत् ।<br>पङ्क्तौ स्तम्भे च कर्णेषु<br>कोणे मध्ये चतुस्त्रिंशत् ॥</p>
+ <button type="button" id="hh-translate" class="secondary" aria-expanded="false">Read the English translation</button>
+ <p class="verse-en" id="hh-translation" hidden>Let each gesture be paired with its number.<br>Gather them in groups of four.<br>In the rows, columns and diagonals,<br>at the corners and center, the sum is thirty‑four.</p>
+</div>
+<dialog class="hh-decode" id="hh-decode" aria-labelledby="hh-decode-title">
+ <div class="hh-dialog-frame">
+  <header class="hh-dialog-head"><span id="hh-decode-step">2 · Decode it</span><h3 id="hh-decode-title" tabindex="-1">Four that make 34</h3></header>
+  <div class="hh-dialog-body" id="hh-decode-body">
+   <p id="hh-square-instruction">Pick four cells that add to 34 without taking a whole row or column.</p>
+   <div class="hh-decode-grid" id="hh-decode-grid" role="group" aria-label="Numbers from the poster’s magic square"></div>
+   <p id="hh-decode-count" class="status" role="status">0 of 4 selected.</p>
+   <div class="hh-decode-controls" id="hh-square-actions">
+    <button type="button" id="hh-check-four" disabled>Check these four</button>
+    <button type="button" id="hh-clear-four" class="secondary">Clear</button>
+    <button type="button" id="hh-show-four" class="secondary">Show one way</button>
+   </div>
+   <div id="hh-square-explore" hidden>
+    <p class="hh-explore-intro">There are 32 patterns of four that add to 34. Tap a button to choose a pattern, then use the arrows to see every combination. Complementary pairs are a bonus: they add to 17.</p>
+    <div id="hh-sum-groups" role="group" aria-label="Explore groups in the magic square"></div>
+    <div id="hh-sum-nav" role="group" aria-label="Browse this type of group">
+     <button id="hh-sum-prev" type="button" class="secondary" aria-label="Previous combination">←</button>
+     <span id="hh-sum-position" aria-live="polite"></span>
+     <button id="hh-sum-next" type="button" class="secondary" aria-label="Next combination">→</button>
+    </div>
+   </div>
+  </div>
+  <footer class="hh-dialog-foot">
+   <button type="button" id="hh-back-to-poster" class="secondary">Back to the poster</button>
+   <button type="button" id="hh-square-next" hidden>Next clue →</button>
+  </footer>
+ </div>
+</dialog>
+<dialog class="hh-decode hh-extra" id="hh-extra" aria-labelledby="hh-extra-title">
+ <div class="hh-dialog-frame">
+  <header class="hh-dialog-head"><span id="hh-extra-step">2 · Decode it</span><h3 id="hh-extra-title" tabindex="-1"></h3></header>
+  <div class="hh-dialog-body" id="hh-extra-body">
+   <div id="hh-extra-art"></div>
+   <p id="hh-extra-question"></p>
+   <form id="hh-extra-form" novalidate></form>
+   <p id="hh-extra-feedback" role="status"></p>
+   <div class="hh-extra-help" id="hh-extra-help">
+    <button id="hh-extra-hint" type="button" class="secondary">Hint</button>
+    <button id="hh-extra-answer" type="button" class="secondary">Show answer</button>
+   </div>
+   <section id="hh-extra-reveal" hidden aria-label="What you discovered"></section>
+  </div>
+  <footer class="hh-dialog-foot">
+   <button type="button" id="hh-extra-back" class="secondary">Back to the poster</button>
+   <button type="button" id="hh-extra-next" hidden>Next clue →</button>
+  </footer>
+ </div>
+</dialog>
+
+<div id="hh-square-toast" role="status" aria-live="polite" hidden></div>
+<p id="hunt-hint" class="hint" hidden></p><p id="hunt-status" class="status" role="status"></p>
 <div class="actions"><button id="hunt-hint-btn" class="secondary">Hint</button><button id="hunt-show" class="secondary">Show me</button></div>
 <div class="clue-nav" role="group" aria-label="Clue navigation"><button id="hunt-prev" class="secondary" type="button" disabled>Previous clue</button><button id="hunt-next" type="button">Next clue</button></div>
 <div id="hunt-result" class="explanation" hidden></div>
@@ -173,7 +321,28 @@ const f=s=>'<div class="formula">'+s+'</div>',p=s=>'<p>'+s+'</p>',v=s=>'<div cla
 const rosette='<img src="assets/rosette-gold.png" width="1200" height="1200" alt="Golden rosette with 17 individually sculpted petals" decoding="async">';
 const flowers='<figure class="rosettes"><div class="rosettes-pair">'+rosette+rosette.replace(' alt="Golden rosette with 17 individually sculpted petals"',' alt=""')+'</div><figcaption>17 petals each</figcaption></figure>';
 const dots=n=>'<svg class="art" viewBox="0 0 120 120">'+Array.from({length:n*n},(_,i)=>'<circle cx="'+(60+(i%n-(n-1)/2)*18)+'" cy="'+(60+(Math.floor(i/n)-(n-1)/2)*18)+'" r="3" fill="#9b732c"/>').join('')+'</svg>';
-const polygon='<svg class="art" viewBox="0 0 200 200"><polygon points="'+Array.from({length:34},(_,i)=>(100+85*Math.cos(i*2*Math.PI/34))+','+(100+85*Math.sin(i*2*Math.PI/34))).join(' ')+'" fill="none" stroke="#9b732c" stroke-width="2"/>'+Array.from({length:34},(_,i)=>'<circle cx="'+(100+85*Math.cos(i*2*Math.PI/34))+'" cy="'+(100+85*Math.sin(i*2*Math.PI/34))+'" r="2.5" fill="#0d3a3a"/>').join('')+'</svg>';
+const polygon=(()=>{
+ const vertices=Array.from({length:34},(_,i)=>{
+   const angle=2*Math.PI*i/34-Math.PI/2;
+   return [100+86*Math.cos(angle),100+86*Math.sin(angle)].map(v=>Number(v.toFixed(5)));
+ });
+ const original=vertices.filter((_,i)=>i%2===0);
+ const point=([x,y],added)=>added
+   ? `<path class="hh-geometry-added" d="M ${x} ${y-4.5} l 4.5 4.5 -4.5 4.5 -4.5 -4.5 Z"/>`
+   : `<circle class="hh-geometry-original" cx="${x}" cy="${y}" r="4"/>`;
+ const diagram=(points,finished)=>`<div class="hh-geometry-panel">
+   <div class="hh-geometry-label">${finished?'Add 17 more':'Start with 17'}</div>
+   <svg viewBox="0 0 200 200" role="img" aria-label="${finished?'Regular 34-gon with alternating original and added corners':'Regular 17-gon with its 17 original corners'}">
+    <circle class="hh-geometry-guide" cx="100" cy="100" r="86"/>
+    <polygon points="${points.map(p=>p.join(',')).join(' ')}"/>
+    ${points.map((p,i)=>point(p,finished&&i%2===1)).join('')}
+   </svg>
+  </div>`;
+ return `<figure class="hh-geometry">
+   <div class="hh-geometry-panels">${diagram(original,false)}${diagram(vertices,true)}</div>
+   <figcaption><span><i class="hh-geometry-bullet" aria-hidden="true"></i>Original corners</span><span><i class="hh-geometry-diamond" aria-hidden="true"></i>Added corners</span></figcaption>
+ </figure>`;
+})();
 function kolam(n){
 const cells=new Set(),add=(x,y)=>cells.add(x+','+y),centers=[];
 for(let y=0;y<n;y++)for(let j=0;j<n;j++){let x=y%2?n-1-j:j;centers.push([4*x+2,4*y+2]);}
@@ -195,11 +364,9 @@ const pages=[
 ['II · Beyond the canvas','The Mathematics of Kolam',p('Beyond the artwork, the South Indian tradition of kolam offers another way to discover thirty-four. Three and five are consecutive primes. Their square dot grids contain nine and twenty-five dots.')+'<div class="kolams">'+kolam(3)+kolam(5)+'</div><div class="kolam-result" hidden>'+f('3² + 5² = 34')+'</div><button class="replay">Draw again</button>'+p('These stylized sikku-inspired designs each trace one closed, uninterrupted line around their dots.')],
 ['II · Beyond the canvas','The Sophie Germain Harmony',f('2, 3, <b>11, 23</b>, 29, 41…')+p('A Sophie Germain prime p is a prime for which 2p + 1 is also prime. Eleven and twenty-three are the third and fourth such primes.')+f('11 + 23 = 34')+f('2 × 11 + 1 = 23')+p('Their positions echo the digits of thirty-four, and the second is generated directly from the first.')],
 ['II · Beyond the canvas','The Goldbach Harmonies',v('3 + 31 = 34\n5 + 29 = 34\n11 + 23 = 34\n17 + 17 = 34')+p('These are all four unordered ways to express thirty-four as a sum of two primes. The last two connect the Sophie Germain harmony with the golden rosettes.')],
-['II · Beyond the canvas','The Geometry of Thirty-Four',polygon+f('34 = 2 × 17')+p('A regular polygon with thirty-four sides can be constructed using only a compass and straightedge. Seventeen is a Fermat prime; doubling the number of sides of a constructible regular polygon preserves constructibility.')],
-['II · Beyond the canvas','Thirty-Four in Nature and Science',f('Se · 34')+p('Selenium has atomic number thirty-four. Its name derives from Selene, the Greek personification of the Moon.')+p('In nature, Fibonacci numbers sometimes appear in spiral arrangements of leaves, seeds and flowers. Thirty-four is one of these numbers, although living patterns are not universally Fibonacci.')],
-['III · Sacred harmonies','Beauty, Dance and Love',p('Three classical verses offer a different kind of harmony: not a mathematical proof, but a meeting of beauty, movement and devotion.')+'<h3>Saundarya Lahari 34</h3>'+v('शरीरं त्वं शम्भोः शशिमिहिरवक्षोरुहयुगं\nतवात्मानं मन्ये भगवति नवात्मानमनघम् ।\nअतश्शेषश्शेषीत्ययमुभयसाधारणतया\nस्थितः संबन्धो वां समरसपरानन्दपरयोः ॥')+p('Shiva and Shakti are inseparable, united in harmony and supreme bliss.')+'<h3>Abhinaya Darpana 34</h3>'+p('The offering of flowers honours the welfare of the patron, the protection of the performer and the teacher’s instruction.')+'<h3>Gita Govinda 1.34</h3>'+p('Jayadeva concludes Lalita Lavanga Lata with remembrance of Hari, the beauty of spring and the emotions awakened by love.')+p('<small>Verse numbering follows the cited traditional numbering and may vary by edition. Meanings are paraphrases.</small>')],
-['IV · A personal harmony','The Birthday Harmony',f('14 December 2026')+f('12 + 14 + 2 + 6 = 34')+p('Even the date holds a harmony of its own.')],
-['IV · A personal harmony','My Tribute to You',"<div class=\"hh-tribute-verse\"><div class=\"hh-stanza hh-sa\" lang=\"sa\">मुद्राः सङ्ख्याभिरन्विताः\nचतुष्काणि समाहरेत् ।\nपङ्क्तौ स्तम्भे च कर्णेषु\nकोणे मध्ये चतुस्त्रिंशत् ॥\nप्रियङ्के दृश्यरूपेषु\nअदृश्यस्याभिनन्दनम् ॥</div><div class=\"hh-stanza hh-en\" lang=\"en\">Let each gesture be paired with its number.\nGather them in groups of four.\nIn the rows, columns and diagonals,\nat the corners and center, the sum is thirty‑four.\nPriyanka, within visible forms,\na celebration of the unseen.</div></div>"+p("Samkhya’s name is tucked into <i>saṅkhyā</i> in the opening line. The closing couplet speaks to you, Priyanka, and its last word, <i>abhinandanam</i>, echoes my name, Abhinandan.")+"<div class=\"formula hh-wish\">To the rhythm of my life.</div><p class=\"hh-birthday\">Happy 34th birthday, my love.</p>"]
+['II · Beyond the canvas','The Geometry of Thirty-Four',polygon+f('3² + 5² = 2 × 17 = 34')+p('The first three Fermat primes meet here: 3, 5 and 17. Square 3 and 5 to get the 9 and 25 dots of the two kolams. Double 17 to get the rosettes’ total petal count and the sides of this polygon.')+p('Gauss showed that a regular 17-gon can be constructed using only a compass and an unmarked straightedge because 17 is a Fermat prime. Halve each angle at the center to place one new corner between each pair of original corners. Connect all 34 points in order to get a regular 34-gon.')+p('Fewer sides don’t guarantee an exact construction: a regular 7-gon and a regular 9-gon are both impossible to construct with those same tools.')],
+['III · A personal harmony','The Birthday Harmony',f('14 December 2026')+f('12 + 14 + 2 + 6 = 34')+p('Even the date holds a harmony of its own.')],
+['III · A personal harmony','My Tribute to You',"<div class=\"hh-tribute-verse\"><div class=\"hh-stanza hh-sa\" lang=\"sa\">मुद्राः सङ्ख्याभिरन्विताः\nचतुष्काणि समाहरेत् ।\nपङ्क्तौ स्तम्भे च कर्णेषु\nकोणे मध्ये चतुस्त्रिंशत् ॥\nप्रियङ्के दृश्यरूपेषु\nअदृश्यस्याभिनन्दनम् ॥</div><div class=\"hh-stanza hh-en\" lang=\"en\">Let each gesture be paired with its number.\nGather them in groups of four.\nIn the rows, columns and diagonals,\nat the corners and center, the sum is thirty‑four.\nPriyanka, in the shapes your dancing draws,\nLet’s celebrate the beauty the eyes can’t see.</div></div>"+p("Samkhya’s name is tucked into <i>saṅkhyā</i> in the opening line. The closing couplet speaks to you, Priyanka, and its last word, <i>abhinandanam</i>, echoes my name, Abhinandan.")+"<div class=\"formula hh-wish\">To the rhythm of my life.</div><p class=\"hh-birthday\">Happy 34th birthday, my love.</p>"]
 ];
 let pos=0;const mobile=()=>matchMedia('(max-width:700px)').matches,step=()=>mobile()?1:2;const spread=document.querySelector('#spread'),toc=document.querySelector('#toc');pages.forEach((p,i)=>{let o=document.createElement('option');o.value=i;o.textContent=(i?i+'. ':'')+p[1];toc.append(o)});
 function render(){spread.innerHTML=pages.slice(pos,pos+step()).map((a,j)=>'<article class="page '+(pos+j===0?'cover':'')+'"><div class="eyebrow">'+a[0]+'</div><h2>'+a[1]+'</h2>'+a[2]+'<footer>❦ &nbsp; '+(pos+j||'')+'</footer></article>').join('');spread.classList.remove('turn');void spread.offsetWidth;spread.classList.add('turn');animateKolams();toc.value=pos;document.querySelector('#progress').textContent=(pos+1)+' / '+pages.length;document.querySelector('#prev').disabled=pos===0;document.querySelector('#next').disabled=pos+step()>=pages.length;const sq=spread.querySelector('.square');if(sq){sq.innerHTML=nums.map(n=>'<div class="cell"><b>'+n+'</b><span>'+names[n-1]+'</span></div>').join('');let k='',i=0;const controls=spread.querySelector('.controls');function show(key,delta=1){i=k===key?(i+delta+groups[key].length)%groups[key].length:0;k=key;let g=groups[k][i];[...sq.children].forEach((c,j)=>c.classList.toggle('active',g.includes(j)));spread.querySelector('.sum').textContent=g.map(j=>nums[j]).join(' + ')+' = '+g.reduce((s,j)=>s+nums[j],0)+' · '+(i+1)+'/'+groups[k].length;spread.querySelector('.pairart').innerHTML=k==='Complementary Pairs'?flowers+f('17 + 17 = 34'):'';[...controls.querySelectorAll('[data-key]')].forEach(b=>b.setAttribute('aria-pressed',b.dataset.key===k))}Object.keys(groups).forEach(key=>{let b=document.createElement('button');b.textContent=key;b.dataset.key=key;b.onclick=()=>show(key);controls.append(b)});for(let d of [-1,1]){let b=document.createElement('button');b.textContent=d<0?'‹':'›';b.setAttribute('aria-label',d<0?'Previous arrangement':'Next arrangement');b.onclick=()=>show(k,d);controls.append(b)}show('Rows')}}
@@ -214,7 +381,8 @@ function move(d){pos=Math.max(0,Math.min(pages.length-1,pos+d*step()));render()}
 
 <script>
 (() => {
- const scenes={"1":{"name":"The Ancient Yantra","boxes":[[184,164,442,442]],"labels":["The four-by-four Yantra on the poster"],"target":".square"},"2":{"name":"The Language of the Hands","boxes":[[184,164,442,442]],"labels":["The sixteen illustrated hastas in the Yantra"]},"3":{"name":"The Thirty-Fourth Karana","boxes":[[21,306,68,129],[721,306,68,129]],"labels":["Left gold Daṇḍapakṣa dancer","Right gold Daṇḍapakṣa dancer"]},"4":{"name":"When Mathematics Blossoms","boxes":[[36,262,36,36],[736,262,36,36]],"labels":["Left seventeen-petalled rosette","Right seventeen-petalled rosette"],"target":".rosettes-pair img"},"5":{"name":"The Fibonacci Elephants","boxes":[[18,503,83,95.5],[711,503,83,95.5]],"labels":["Left elephant with thirteen lotus buds","Right elephant with twenty-one lotus buds"],"target":".elephants img"},"6":{"name":"Three and Four","boxes":[[47,683,172,294],[591,683,172,294]],"labels":["Left full-colour dancer","Right full-colour dancer"]},"14":{"name":"My Tribute to You","boxes":[[313,685,185,294]],"labels":["The final Sanskrit verse and the birthday QR on the poster"],"target":".hh-tribute-verse"}}, ASSET=window.hhAsset||((x)=>x);
+ const tributeChapter=pages.findIndex(chapter=>chapter[1]==="My Tribute to You");
+ const scenes={"1":{"name":"The Ancient Yantra","boxes":[[184,164,442,442]],"labels":["The four-by-four Yantra on the poster"],"target":".square"},"2":{"name":"The Language of the Hands","boxes":[[184,164,442,442]],"labels":["The sixteen illustrated hastas in the Yantra"]},"3":{"name":"The Thirty-Fourth Karana","boxes":[[21,306,68,129],[721,306,68,129]],"labels":["Left gold Daṇḍapakṣa dancer","Right gold Daṇḍapakṣa dancer"]},"4":{"name":"When Mathematics Blossoms","boxes":[[36,262,36,36],[736,262,36,36]],"labels":["Left seventeen-petalled rosette","Right seventeen-petalled rosette"],"target":".rosettes-pair img"},"5":{"name":"The Fibonacci Elephants","boxes":[[18,503,83,95.5],[711,503,83,95.5]],"labels":["Left elephant with thirteen lotus buds","Right elephant with twenty-one lotus buds"],"target":".elephants img"},"6":{"name":"Three and Four","boxes":[[47,683,172,294],[591,683,172,294]],"labels":["Left full-colour dancer","Right full-colour dancer"]},[tributeChapter]:{"name":"My Tribute to You","boxes":[[313,685,185,294]],"labels":["The final Sanskrit verse and the birthday QR on the poster"],"target":".hh-tribute-verse"}}, ASSET=window.hhAsset||((x)=>x);
  const cover=ASSET("assets/reveal-poster.webp");
  const root=document.querySelector("#book"),stage=document.querySelector(".hh-stage"),plate=stage.querySelector(".hh-poster"),img=plate.querySelector("img"), particles=stage.querySelector(".hh-particles"), bg=stage.querySelector(".hh-bg"), skip=stage.querySelector(".hh-skip"), stageLabel=stage.querySelector(".hh-stage-label");
  const m=matchMedia("(prefers-reduced-motion: reduce)"), debug=new URLSearchParams(location.search).has('frames');
@@ -293,7 +461,7 @@ function move(d){pos=Math.max(0,Math.min(pages.length-1,pos+d*step()));render()}
      const a={x:p.left+x*p.width/810,y:p.top+y*p.height/1080,w:w*p.width/810,h:h*p.height/1080};
      // The artwork never stretches. The interactive grid crossfades once the square artwork arrives.
      let b={x:t.left,y:t.top,w:t.width,h:t.height};
-     if(n===1||n===14){const ratio=a.w/a.h;const w=Math.min(t.width,t.height*ratio), h=w/ratio;b={x:t.left+(t.width-w)/2,y:t.top+(t.height-h)/2,w,h};}
+     if(n===1||n===tributeChapter){const ratio=a.w/a.h;const w=Math.min(t.width,t.height*ratio), h=w/ratio;b={x:t.left+(t.width-w)/2,y:t.top+(t.height-h)/2,w,h};}
      if(t.bottom>innerHeight-5){
        const k=Math.min(1,(innerHeight-30)/t.height);
        b={x:t.left+(t.width-b.w*k)/2,y:Math.max(20,innerHeight-20-b.h*k),w:b.w*k,h:b.h*k};
@@ -359,33 +527,353 @@ const clues=[
 {q:"Four at a time, in more than one direction. Where do they keep reaching the same total?",h:"Look for a pattern made of sixteen squares.",a:"The magic square",e:"Its rows, columns and diagonals all total 34.",r:[[184,164,442,442]]},
 {q:"Find the same moment of movement twice, high in gold.",h:"Look above the elephants.",a:"The two gold dancers",e:"They embody Daṇḍapakṣa, the thirty-fourth karaṇa.",r:[[20,300,72,140],[719,300,72,140]]},
 {q:"A matching pair, with exactly half the answer on each. Where has the number blossomed?",h:"Look over the two gold dancers’ heads.",a:"The rosettes",e:"Each has 17 petals: 17 + 17 = 34.",r:[[35,260,38,40],[736,260,38,40]]},
-{q:"Two neighbours in a counting sequence are hidden in the ornament. Where might you count them?",h:"Look for lotus buds on two saddles.",a:"The Fibonacci elephants",e:"Count 13 lotus buds on the left saddle and 21 on the right: 13 + 21 = 34.",r:[[18,503,83,96],[711,503,83,96]]},
+{q:"Two neighbouring numbers in the Fibonacci sequence are hidden in the ornament. Where can you find them?",h:"Look for lotus buds on two saddles.",a:"The Fibonacci elephants",e:"Count 13 lotus buds on the left saddle and 21 on the right: 13 + 21 = 34.",r:[[18,503,83,96],[711,503,83,96]]},
 {q:"Two dancers give the answer digit by digit, without saying a word. Where are they?",h:"Look at the raised hands of the dancers in red and gold.",a:"Three and Four",e:"The two lower dancers show 3 and 4 with their hands.",r:[[47,683,172,294],[591,683,172,294]]},
 {q:"Three names are woven into a verse. Where would you read them?",h:"Start with the first line, then look at the final couplet.",a:"The verse",e:"Listen for the names in saṅkhyā, Priyaṅke and abhinandanam.",r:[[321,693,170,29],[321,829,168,31]]},
-{q:"One last birthday message is written in a pattern a camera can read. Where is it?",h:"Look for a lotus wreath near the foot of the poster.",a:"The birthday message",e:"The wreath frames the QR that leads to Hidden Harmonies.",r:[[331,868,148,111]]}
+{q:"Four numbers on the poster can tell the date of your birthday. Where would you look for them?",h:"Return to the place where you found your first group of four.",a:"The Birthday Harmony",e:"December 14, ’26: 12 + 14 + 2 + 6 = 34.",r:[[184,164,442,442]]}
 ];
 const number=root.querySelector('#hunt-clue-number'),previous=root.querySelector('#hunt-prev'),next=root.querySelector('#hunt-next'),prompt=root.querySelector('#hunt-prompt'),hint=root.querySelector('#hunt-hint'),status=root.querySelector('#hunt-status'),result=root.querySelector('#hunt-result'),marks=root.querySelector('.marks'),poster=root.querySelector('.poster'),counter=root.querySelector('#hunt-count'),progress=root.querySelector('progress');
-const storageKey='hh-hunt-v2';
+const storageKey='hh-discovery-v1';
 let active=0,seen=new Map();
-try{
- const current=sessionStorage.getItem(storageKey);
- const old=sessionStorage.getItem('hh-hunt-v1');
- if(current!==null)seen=new Map(JSON.parse(current));
- else if(old!==null){
-   seen=new Map(JSON.parse(old).filter(([i])=>i===0||(i>=2&&i<=7)).map(([i,why])=>[i===0?0:i-1,why]));
-   sessionStorage.setItem(storageKey,JSON.stringify([...seen]));
+try{seen=new Map(JSON.parse(sessionStorage.getItem(storageKey)||'[]'));}catch{}
+const verse=root.querySelector('#hh-square-verse'),decode=root.querySelector('#hh-decode');
+const trBtn=root.querySelector('#hh-translate'),tr=root.querySelector('#hh-translation');
+const grid=root.querySelector('#hh-decode-grid'),pickCount=root.querySelector('#hh-decode-count');
+const check=root.querySelector('#hh-check-four'),choices=new Set(),rounds=root.querySelector('#hh-rounds');
+let located=false, squareWorked='';
+const toast=root.querySelector('#hh-square-toast');
+const instruction=root.querySelector('#hh-square-instruction');
+const decodeStep=root.querySelector('#hh-decode-step');
+const decodeHead=root.querySelector('#hh-decode-title');
+const exploreBox=root.querySelector('#hh-square-explore');
+const chooseBox=root.querySelector('#hh-square-actions');
+const exploreNext=root.querySelector('#hh-square-next');
+const groupMesh=root.querySelector('#hh-sum-groups');
+const comboPos=root.querySelector('#hh-sum-position');
+const comboPrev=root.querySelector('#hh-sum-prev');
+const comboNext=root.querySelector('#hh-sum-next');
+const showButton=root.querySelector('#hunt-show');
+const sumFamilies=[
+ ['Solution','Your group',[]],
+ ['Rows','Rows',groups.Rows],
+ ['Columns','Columns',groups.Columns],
+ ['Diagonals','Diagonals',groups.Diagonals],
+ ['Corners','Corners',groups.Corners],
+ ['Centre','Centre',groups.Centre],
+ ['2×2 Squares','2×2 squares',groups['2×2 Squares']],
+ ['Pairs','Pairs (17)',groups['Complementary Pairs']]
+];
+let squareTimer=0, chosenCells=[], family=0, combo=0, resumeControl=null;
+for(let k=0;k<sumFamilies.length;k++){
+ const b=document.createElement('button');b.type='button';b.textContent=sumFamilies[k][1];b.setAttribute('aria-pressed','false');
+ b.onclick=()=>{family=k;combo=0;drawCombination();};
+ groupMesh.append(b);
+}
+function drawCombination(){
+ const [name,label,all]=sumFamilies[family];
+ const len=family===0?1:all.length;
+ const cells=family===0?chosenCells:all[combo];
+ const addends=cells.map(i=>nums[i]);
+ const total=addends.reduce((sum,n)=>sum+n,0);
+ [...grid.children].forEach((b,i)=>b.setAttribute('aria-pressed',String(cells.includes(i))));
+ [...groupMesh.children].forEach((b,i)=>b.setAttribute('aria-pressed',String(i===family)));
+ pickCount.textContent=cells.length?addends.join(' + ')+' = '+total:'Pick a group below to begin.';
+ comboPos.textContent=(family===0?'':label+' · '+(combo+1)+' of '+len);
+ comboPrev.disabled=comboNext.disabled=len<2;
+}
+function moveCombination(delta){
+ const all=sumFamilies[family][2];if(all.length<2)return;
+ combo=(combo+delta+all.length)%all.length;drawCombination();
+}
+comboPrev.onclick=()=>moveCombination(-1);
+comboNext.onclick=()=>moveCombination(1);
+function writeDialog(){
+ const solved=seen.has(0);
+ decodeStep.textContent=solved?'3 · Explore the Khajuraho square':'2 · Decode it';
+ decodeHead.textContent=solved?'One square, many harmonies':'Four that make 34';
+ instruction.textContent=solved?(seen.get(0)==='found'?'You found one combination. There are so many more.':chosenCells.length?'Here’s one combination. There are so many more.':'Try a group below to trace another path through the square.'):'Pick four cells that add to 34 without taking a whole row or column.';
+ chooseBox.hidden=solved;
+ exploreBox.hidden=!solved;
+ exploreNext.hidden=!solved;
+ [...grid.children].forEach(b=>{b.setAttribute('aria-disabled',String(solved));b.tabIndex=solved?-1:0;});
+ if(solved){
+  groupMesh.firstElementChild.hidden=!chosenCells.length;
+  if(!chosenCells.length&&family===0)family=1;
+  drawCombination();
+ }else selectCells();
+}
+function stopToast(){
+ clearTimeout(squareTimer);squareTimer=0;toast.hidden=true;toast.textContent='';
+}
+function openSquare(){
+ stopToast();if(active!==0||root.hidden)return;
+ writeDialog();
+ if(!decode.open){resumeControl=document.activeElement;decode.showModal();}
+ decodeHead.focus({preventScroll:true});
+}
+function firstSquare(why){
+ if(located){if(!squareTimer)openSquare();return;}
+ located=true;
+ outline(clues[0]);
+ toast.textContent=why==='found'?'You found the Khajuraho square.':'Here’s the Khajuraho square.';
+ toast.hidden=false;
+ showButton.textContent='Decode it';
+ squareTimer=setTimeout(openSquare,1100);
+}
+decode.addEventListener('close',()=>{if(active===0&&seen.has(0))paint();if(resumeControl instanceof HTMLElement&&resumeControl.isConnected)resumeControl.focus({preventScroll:true});});
+root.querySelector('#hh-back-to-poster').onclick=()=>decode.close();
+exploreNext.onclick=()=>{decode.close();next.click();prompt.setAttribute('tabindex','-1');prompt.focus({preventScroll:true});};
+
+function renderRounds(){
+ rounds.replaceChildren(...clues.map((_,i)=>{
+   const li=document.createElement('li'),done=seen.has(i);
+   li.textContent=String(i+1)+(done?' ✓':'');
+   li.setAttribute('aria-label','Clue '+(i+1)+(done?', explored':''));
+   if(done)li.classList.add('done');
+   if(i===active)li.setAttribute('aria-current','step');
+   return li;
+ }));
+}
+function selectCells(){
+ [...grid.children].forEach((b,i)=>b.setAttribute('aria-pressed',String(choices.has(i))));
+ check.disabled=choices.size!==4;
+ pickCount.textContent=choices.size+' of 4 selected.';
+}
+nums.forEach((n,i)=>{
+ const b=document.createElement('button');b.type='button';b.textContent=n;
+ b.setAttribute('aria-label',n+', row '+(1+Math.floor(i/4))+', column '+(1+i%4));
+ b.onclick=()=>{if(seen.has(0))return; if(choices.has(i))choices.delete(i);else if(choices.size<4)choices.add(i);selectCells();};
+ grid.append(b);
+});
+trBtn.onclick=()=>{
+ tr.hidden=!tr.hidden;trBtn.textContent=tr.hidden?'Read the English translation':'Hide the English translation';
+ trBtn.setAttribute('aria-expanded',String(!tr.hidden));
+};
+root.querySelector('#hh-clear-four').onclick=()=>{choices.clear();selectCells();};
+function finishSquare(kind,source){
+ chosenCells=[...source].sort((a,b)=>a-b);
+ squareWorked=chosenCells.map(i=>nums[i]).join(' + ')+' = 34';
+ family=combo=0;
+ seen.set(0,kind);
+ try{sessionStorage.setItem(storageKey,JSON.stringify([...seen]));}catch{}
+ if(decode.open){
+  writeDialog();
+  renderRounds();
+  counter.textContent=seen.size+' of '+clues.length+' explored';
+  progress.value=seen.size;
+  decodeHead.focus({preventScroll:true});
+ }else paint();
+}
+root.querySelector('#hh-show-four').onclick=()=>finishSquare('shown',[0,3,12,15]);
+check.onclick=()=>{
+ const cells=[...choices];
+ const sum=cells.reduce((total,i)=>total+nums[i],0);
+ if(sum!==34){pickCount.textContent='Those four add to '+sum+'. Try another group.';return;}
+ if(new Set(cells.map(i=>i%4)).size===1||new Set(cells.map(i=>Math.floor(i/4))).size===1){
+   pickCount.textContent='That makes 34. Now try a group that isn’t a full row or column.';return;
  }
- if(old!==null)sessionStorage.removeItem('hh-hunt-v1');
-}catch{}
+ finishSquare('found',cells);
+};
+function outline(found){
+ marks.replaceChildren();marks.dataset.lit=found.r.length<4?'true':'false';
+ for(const [x,y,w,h] of found.r){const m=document.createElement('span');m.className='mark';Object.assign(m.style,{left:x/8.1+'%',top:y/10.8+'%',width:w/8.1+'%',height:h/10.8+'%'});marks.append(m);}
+}
+const discoveries=[
+ null,
+ {found:'You found the gold dancers.',heading:'A number in the movement',q:'Both dancers depict Daṇḍapakṣa. Which number is that karaṇa in the Nāṭyaśāstra sequence?',fields:['Karaṇa number'],answer:[34],hint:'It’s the number that runs through the gift.',key:'Daṇḍapakṣa · no. 34',detail:'Two carvings, one movement. The thirty-fourth karaṇa is repeated on either side of the Yantra.',art:[['Left gold dancer',null,[20,300,72,140]],['Right gold dancer',null,[719,300,72,140]]]},
+ {found:'You found the rosettes.',heading:'Thirty-four in bloom',q:'How many petals does one of the two rosettes have?',fields:['Petals on one rosette'],answer:[17],hint:'Count around the edge once, starting at the top.',key:'17 + 17 = 34',detail:'Both flowers have the same number of petals. It takes the pair to make thirty-four.',art:[['One of the two gold rosettes','assets/rosette-gold.png']]},
+ {found:'You found the elephants.',heading:'Count the lotus buds',q:'What are the two Fibonacci numbers?',fields:['Left elephant','Right elephant'],answer:[13,21],hint:'Count the individual buds, not the gold trim. Use the buttons to inspect each elephant.',key:'13 + 21 = 34',detail:'8, 13, 21, 34. The two counts sit next to each other in the Fibonacci sequence, and their sum is the very next number.',art:[['Left elephant','assets/fibonacci-elephant-left.png'],['Right elephant','assets/fibonacci-elephant-right.png']]},
+ {found:'You found the dancers in colour.',heading:'Two dancers, two digits',q:'Read the raised hands from left to right. What two-digit number do they show?',fields:['Number'],answer:[34],hint:'Read the two gestures as digits, not as a sum.',key:'3, then 4',detail:'The lower dancers show the digits of thirty-four, one hand on either side of the verse.',art:[['Left dancer',null,[47,683,172,294]],['Right dancer',null,[591,683,172,294]]]},
+ {found:'You found the verse.',heading:'A name tucked into a word',q:'Which name is hidden in the opening line?',choices:['Priyanka','Samkhya','Abhinandan'],answer:1,hint:'Read the Sanskrit word for “number” in the first line aloud.',key:'Three names, one verse',detail:'Samkhya is echoed in saṅkhyā in the opening line. Priyaṅke addresses Priyanka, and abhinandanam echoes Abhinandan in the closing couplet.',verse:true},
+ {found:'You’re back at the Khajuraho square.',heading:'The Birthday Harmony',q:'Tap the month, the day, then each digit of the short year, in that order.',date:'December 14, ’26',square:true,answer:[12,14,2,6],hint:'December is month 12. Keep the day whole and split ’26 into two separate tiles.',key:'12 + 14 + 2 + 6 = 34',detail:'Even the date adds up to the age we’re celebrating.\n\nTo the rhythm of my life.\nHappy 34th birthday, my love.'}
+];
+const extras=root.querySelector('#hh-extra');
+const extraStep=root.querySelector('#hh-extra-step'),extraTitle=root.querySelector('#hh-extra-title'),extraArt=root.querySelector('#hh-extra-art'),extraQuestion=root.querySelector('#hh-extra-question'),extraForm=root.querySelector('#hh-extra-form'),extraHelp=root.querySelector('#hh-extra-help'),extraFeedback=root.querySelector('#hh-extra-feedback'),extraReveal=root.querySelector('#hh-extra-reveal'),extraNext=root.querySelector('#hh-extra-next');
+const extraLocations=new Set();
+let extraTimer=0,extraActive=0,extraResume=null,revealBirthday=null;
+const siteAsset=name=>typeof window.hhAsset==='function'?window.hhAsset(name):name;
+const txt=(tag,value)=>{const node=document.createElement(tag);node.textContent=value;return node;};
+const eButton=(label,css='secondary')=>{const b=txt('button',label);b.type='button';if(css)b.className=css;return b;};
+const parsed=(v)=>{const s=v.trim().replace(/[०-९]/g,x=>String('०१२३४५६७८९'.indexOf(x)));return /^\d{1,2}$/.test(s)?Number(s):null;};
+function drawPuzzleArt(data){
+ extraArt.replaceChildren();
+ if(data.date){
+   const date=txt('time',data.date);date.dateTime='2026-12-14';date.className='hh-birthday-date';extraArt.append(date);return;
+ }
+ if(data.verse){
+   const verse=txt('div','मुद्राः सङ्ख्याभिरन्विताः\nचतुष्काणि समाहरेत् ।\nपङ्क्तौ स्तम्भे च कर्णेषु\nकोणे मध्ये चतुस्त्रिंशत् ॥\nप्रियङ्के दृश्यरूपेषु\nअदृश्यस्याभिनन्दनम् ॥');
+   verse.lang='sa';verse.className='hh-personal-verse';verse.style.whiteSpace='pre-line';extraArt.append(verse);return;
+ }
+ if(!data.art)return;
+ const fig=document.createElement('figure');fig.className='hh-puzzle-illustration';
+ const media=document.createElement('div'),caption=document.createElement('figcaption');
+ fig.append(media,caption);extraArt.append(fig);
+ const selectors=document.createElement('div');selectors.className='hh-detail-switch';
+ const render=i=>{
+   const [label,asset,box]=data.art[i];caption.textContent=label;
+   for(const [j,b] of [...selectors.children].entries())b.setAttribute('aria-pressed',String(i===j));
+   if(asset){
+     const img=document.createElement('img');img.src=siteAsset(asset);img.alt=label;media.replaceChildren(img);
+   }else{
+     const [x,y,w,h]=box, tile=document.createElement('div');tile.className='hh-puzzle-crop';
+     tile.setAttribute('role','img');tile.setAttribute('aria-label',label);
+     tile.style.aspectRatio=w+'/'+h;tile.style.backgroundImage='url("'+siteAsset('assets/reveal-poster.webp')+'")';
+     tile.style.backgroundSize=(810/w*100)+'% '+(1080/h*100)+'%';
+     tile.style.backgroundPosition=(x/(810-w)*100)+'% '+(y/(1080-h)*100)+'%';
+     if(h>w*1.5)tile.setAttribute('data-narrow','');
+     media.replaceChildren(tile);
+   }
+ };
+ if(data.art.length>1){
+   data.art.forEach(([label],i)=>{
+     const b=eButton(label);b.onclick=()=>render(i);selectors.append(b);
+   });fig.append(selectors);
+ }
+ render(0);
+}
+function writeBirthday(d){
+ let picks=[];
+ const mesh=document.createElement('div');mesh.className='hh-decode-grid hh-birthday-grid';
+ mesh.setAttribute('role','group');mesh.setAttribute('aria-label','Numbers from the Khajuraho square');
+ const sequence=txt('p','');sequence.className='hh-birthday-picks';sequence.setAttribute('aria-live','polite');
+ const controls=document.createElement('div');controls.className='hh-guess-row hh-birthday-controls';
+ const check=txt('button','Check');check.type='submit';
+ const clear=eButton('Clear');
+ controls.append(check,clear);extraForm.append(mesh,sequence,controls);
+ const draw=()=>{
+   for(const b of mesh.children)b.setAttribute('aria-pressed',String(picks.includes(Number(b.textContent))));
+   sequence.textContent=picks.length?'Selected: '+picks.join(' → '):'No tiles selected yet.';
+   check.disabled=picks.length!==4;clear.disabled=picks.length===0;
+ };
+ for(const n of nums){
+   const b=eButton(String(n),'');
+   b.onclick=()=>{
+     if(seen.has(extraActive))return;
+     if(picks.includes(n))picks=picks.filter(k=>k!==n);
+     else if(picks.length<4)picks.push(n);
+     extraFeedback.textContent='';draw();
+   };
+   mesh.append(b);
+ }
+ clear.onclick=()=>{picks=[];extraFeedback.textContent='';draw();};
+ extraForm.onsubmit=e=>{
+   e.preventDefault();if(picks.length!==4||seen.has(extraActive))return;
+   if(picks.every((n,i)=>n===d.answer[i]))finishExtra('found');
+   else extraFeedback.textContent='Read the date from left to right: month, day, then the two year digits.';
+ };
+ revealBirthday=()=>{
+   picks=d.answer.slice();draw();controls.hidden=true;sequence.hidden=true;
+   for(const b of mesh.children){b.setAttribute('aria-disabled','true');b.tabIndex=-1;}
+ };
+ draw();
+}
+function setExtraDone(){
+ const d=discoveries[extraActive];
+ extraStep.textContent='3 · Discover it';
+ extraTitle.textContent=d.heading;
+ extraQuestion.textContent=d.square?(seen.get(extraActive)==='found'?'You found your birthday in the square.':'Here’s your birthday in the square.'):(seen.get(extraActive)==='found'?'You found the connection.':'Here’s the connection.');
+ extraForm.hidden=!d.square;extraHelp.hidden=true;extraFeedback.textContent='';
+ if(d.square&&revealBirthday)revealBirthday();
+ extraReveal.hidden=false;extraReveal.replaceChildren(txt('strong',d.key),txt('p',d.detail));
+ extraNext.hidden=false;extraNext.textContent=extraActive===6?'Go to the book →':'Next clue →';
+}
+function finishExtra(why){
+ if(extraActive!==active)return;
+ seen.set(active,why);
+ try{sessionStorage.setItem(storageKey,JSON.stringify([...seen]));}catch{}
+ renderRounds();counter.textContent=seen.size+' of '+clues.length+' explored';progress.value=seen.size;
+ setExtraDone();
+ extraTitle.focus({preventScroll:true});
+}
+function writeExtra(){
+ const d=discoveries[extraActive];
+ extraStep.textContent='2 · Decode it';extraTitle.textContent=d.heading;extraQuestion.textContent=d.q;
+ extraFeedback.textContent='';extraReveal.hidden=true;extraNext.hidden=true;extraForm.hidden=false;extraHelp.hidden=false;
+ drawPuzzleArt(d);
+ extraForm.replaceChildren();
+ extraForm.onsubmit=e=>e.preventDefault();
+ revealBirthday=null;
+ if(d.square){writeBirthday(d);if(seen.has(extraActive))setExtraDone();return;}
+ if(seen.has(extraActive)){setExtraDone();return;}
+ function wrong(msg){extraFeedback.textContent=msg;}
+ if(d.fields){
+   const row=document.createElement('div');row.className='hh-guess-row';extraForm.append(row);
+   const inputs=d.fields.map(label=>{
+     const l=txt('label',label),input=document.createElement('input');
+     input.type='text';input.inputMode='numeric';input.autocomplete='off';input.maxLength=2;
+     l.append(input);row.append(l);return input;
+   });
+   const b=txt('button','Check');b.type='submit';row.append(b);
+   extraForm.onsubmit=e=>{
+     e.preventDefault();
+     const n=inputs.map(x=>parsed(x.value));
+     if(n.some(x=>x===null)){wrong('Enter '+(inputs.length===2?'both counts.':'a number.'));return;}
+     if(n.every((x,i)=>x===d.answer[i]))finishExtra('found');
+     else if(active===3&&n[0]===21&&n[1]===13)wrong('Those are the right counts, but swap the sides.');
+     else wrong('Not quite. Take another look, or try the hint.');
+   };
+ }else d.choices.forEach((label,i)=>{
+   const b=eButton(label,'hh-choice');
+   b.onclick=()=>i===d.answer?finishExtra('found'):wrong('Not quite. Try another answer or read the hint.');
+   extraForm.append(b);
+ });
+}
+function stopExtraToast(){
+ if(extraTimer){clearTimeout(extraTimer);extraTimer=0;toast.hidden=true;toast.textContent='';}
+}
+function openExtra(n){
+ stopExtraToast();
+ if(n!==active||!n||root.hidden)return;
+ extraActive=n;
+ writeExtra();
+ if(!extras.open){extraResume=document.activeElement;extras.showModal();}
+ extraTitle.focus({preventScroll:true});
+}
+function locateExtra(why){
+ const i=active;
+ if(extraLocations.has(i)){if(!extraTimer)openExtra(i);return;}
+ extraLocations.add(i);
+ outline(clues[i]);
+ toast.textContent=why==='found'?discoveries[i].found:'Here’s the detail to look for.';
+ toast.hidden=false;
+ showButton.textContent='Decode it';
+ extraTimer=setTimeout(()=>openExtra(i),1100);
+}
+root.querySelector('#hh-extra-hint').onclick=()=>{extraFeedback.textContent=discoveries[extraActive].hint;};
+root.querySelector('#hh-extra-answer').onclick=()=>finishExtra('shown');
+root.querySelector('#hh-extra-back').onclick=()=>extras.close();
+extraNext.onclick=()=>{extras.close();next.click();if(!root.hidden){prompt.setAttribute('tabindex','-1');prompt.focus({preventScroll:true});}};
+extras.addEventListener('close',()=>{if(extraActive===active&&seen.has(active))paint();if(extraResume instanceof HTMLElement&&extraResume.isConnected)extraResume.focus({preventScroll:true});});
+
 function paint(){
  number.textContent='Clue '+(active+1)+' of '+clues.length;previous.disabled=active===0;next.textContent=active===clues.length-1?'Go to the book':'Next clue';prompt.textContent=clues[active].q;hint.hidden=true;root.querySelector('#hunt-hint-btn').textContent='Hint';
- counter.textContent=seen.size+' of '+clues.length+' explored';progress.value=seen.size;marks.replaceChildren();marks.dataset.lit='false';result.hidden=true;status.textContent='Tap a spot on the poster.';
- if(seen.has(active))show(seen.get(active));}
+ counter.textContent=seen.size+' of '+clues.length+' explored';progress.value=seen.size;marks.replaceChildren();marks.dataset.lit='false';result.hidden=true;status.textContent='';root.querySelector('#hh-find-instruction').hidden=seen.has(active);
+ const square=active===0;
+ verse.hidden=!square;
+ if(!square)stopToast();
+ stopExtraToast();
+ showButton.textContent=square?(seen.has(0)?'Explore sums':located?'Decode it':'Show me'):(seen.has(active)?'Explore reveal':extraLocations.has(active)?'Decode it':'Show me');
+ if(!square&&decode.open)decode.close();
+ if(square&&!seen.has(0)){
+  prompt.textContent=located?'You found the square.':'What is this verse describing?';
+  status.textContent=located?'Now use the numbers to decode it.':'';
+  if(located)outline(clues[0]);
+ }
+ if(seen.has(active))show(seen.get(active)); 
+ renderRounds();}
 function show(why){
+ if(active>0&&!seen.has(active)){locateExtra(why);return;}
+ if(active===0&&!seen.has(0)){
+   firstSquare(why);return;
+ }
  const found=clues[active];seen.set(active,why);try{sessionStorage.setItem(storageKey,JSON.stringify([...seen]));}catch{}
  status.textContent=why==='found'?'You found it.':'Here’s where it’s hidden.';marks.replaceChildren();marks.dataset.lit=found.r.length<4?'true':'false';
  for(const [x,y,w,h] of found.r){const m=document.createElement('span');m.className='mark';Object.assign(m.style,{left:x/8.1+'%',top:y/10.8+'%',width:w/8.1+'%',height:h/10.8+'%'});marks.append(m);}
- result.innerHTML='<strong>'+found.a+'</strong><p>'+found.e+'</p>';result.hidden=false;counter.textContent=seen.size+' of '+clues.length+' explored';progress.value=seen.size;
+ result.innerHTML='<strong>'+found.a+'</strong><p>'+found.e+'</p>';
+ if(active===0&&squareWorked){
+   result.querySelector('p').textContent=squareWorked+'. '+(why==='found'?'You decoded it.':'The four corners are one way to read it.');
+ }
+ result.hidden=false;counter.textContent=seen.size+' of '+clues.length+' explored';progress.value=seen.size;renderRounds();
 }
 poster.onclick=e=>{
  if(e.detail===0){show('shown');return;}
@@ -395,13 +883,13 @@ poster.onclick=e=>{
  else if(!seen.has(active))status.textContent='Not quite. Try another spot, or ask for a hint.';
 };
 root.querySelector('#hunt-hint-btn').onclick=e=>{hint.textContent=clues[active].h;hint.hidden=!hint.hidden;e.currentTarget.textContent=hint.hidden?'Hint':'Hide hint';};
-root.querySelector('#hunt-show').onclick=()=>show('shown');
+root.querySelector('#hunt-show').onclick=()=>{if(active===0&&(located||seen.has(0)))openSquare();else if(active>0&&(extraLocations.has(active)||seen.has(active)))openExtra(active);else show('shown');};
 previous.onclick=()=>{if(active>0){active--;paint();if(previous.disabled)next.focus({preventScroll:true});}};
 next.onclick=()=>{
  if(active===clues.length-1){root.querySelector('#open').click();return;}
  active++;paint();
 };
-root.querySelector('#hunt-reset').onclick=()=>{seen.clear();active=0;try{sessionStorage.removeItem(storageKey);sessionStorage.removeItem('hh-hunt-v1')}catch{}paint();};paint();
+root.querySelector('#hunt-reset').onclick=()=>{seen.clear();extraLocations.clear();stopExtraToast();if(extras.open)extras.close();active=0;located=false;squareWorked='';choices.clear();chosenCells=[];family=combo=0;stopToast();if(decode.open)decode.close();tr.hidden=true;trBtn.setAttribute('aria-expanded','false');trBtn.textContent='Read the English translation';try{sessionStorage.removeItem(storageKey)}catch{}paint();};paint();
 
  const opener=root.querySelector('#open');
  root.querySelector('#hunt-read-more').addEventListener('click',e=>{e.preventDefault();opener.click();});
