@@ -159,7 +159,7 @@ body:has(#birthday-welcome:not([hidden])) {
 </main>
 <main id="landing" class="hunt" hidden>
 <a class="welcome-return" href="#welcome">← Birthday welcome</a>
-<header class="hunt-header"><div class="eyebrow">Chautisa Yantra · Poster Hunt</div><h1 id="hunt-title" tabindex="-1">Hidden Harmonies</h1><p>Pick a clue. Tap the place you think it’s hiding.</p><button id="open" type="button">Skip hunt · Read the book</button></header>
+<header class="hunt-header"><div class="eyebrow">Chautisa Yantra · Poster Hunt</div><h1 id="hunt-title" tabindex="-1">Hidden Harmonies</h1><p>Follow the clues to find what’s hidden in the artwork.</p><button id="open" type="button">Skip hunt · Read the book</button></header>
 <div class="layout">
 <section class="clue" aria-label="Active clue">
 <div class="statusline"><span id="hunt-clue-number" class="clue-number" aria-live="polite">Clue 1 of 8</span><div class="counter"><progress max="8" value="0" aria-label="Clues explored"></progress><span id="hunt-count">0 of 8 explored</span></div></div>
@@ -362,7 +362,7 @@ function move(d){pos=Math.max(0,Math.min(pages.length-1,pos+d*step()));render()}
 const root=document.querySelector('#landing.hunt');
 const clues=[
 {q:"Four at a time, in more than one direction. Where do they keep reaching the same total?",h:"Look for a pattern made of sixteen squares.",a:"The magic square",e:"Its rows, columns and diagonals all total 34.",r:[[184,164,442,442]]},
-{q:"Which three hastas come just after Muṣṭi?",h:"Find Muṣṭi at ९, then follow १०, ११ and १२.",a:"The hasta sequence",e:"Muṣṭi is 9. The next three are Śikhara (10), Kapittha (11), and Kaṭakāmukha (12).",choices:["Śikhara, Kaṭakāmukha, Kapittha","Śikhara, Kapittha, Kaṭakāmukha","Kapittha, Śikhara, Kaṭakāmukha"],correct:1,r:[10,11,12].map(n=>{const i=nums.indexOf(n);return [194+(i%4)*108,173+Math.floor(i/4)*108,100,100];})},
+{q:"Trace Patāka → Tripatāka → Ardhapatāka → Kartarīmukha on the poster. Which columns do they land in, counting from the left?",h:"The gestures are numbered १, २, ३ and ४. Follow those numbers in order.",a:"A path through the Yantra",e:"The first four hastas descend one row at a time, landing in columns 3 → 1 → 2 → 4.",choices:["3 → 2 → 4 → 1","3 → 1 → 2 → 4","2 → 1 → 3 → 4"],correct:1,r:[1,2,3,4].map(n=>{const i=nums.indexOf(n);return [194+(i%4)*108,173+Math.floor(i/4)*108,100,100];})},
 {q:"Find the same moment of movement twice, high in gold.",h:"Look above the elephants.",a:"The two gold dancers",e:"They embody Daṇḍapakṣa, the thirty-fourth karaṇa.",r:[[20,300,72,140],[719,300,72,140]]},
 {q:"A matching pair, with exactly half the answer on each. Where has the number blossomed?",h:"Look over the two gold dancers’ heads.",a:"The rosettes",e:"Each has 17 petals: 17 + 17 = 34.",r:[[35,260,38,40],[736,260,38,40]]},
 {q:"Two neighbours in a counting sequence are hidden in the ornament. Where might you count them?",h:"Look for lotus buds on two saddles.",a:"The Fibonacci elephants",e:"Count 13 lotus buds on the left saddle and 21 on the right: 13 + 21 = 34.",r:[[18,503,83,96],[711,503,83,96]]},
