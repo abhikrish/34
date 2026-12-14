@@ -63,11 +63,6 @@ body:has(#landing.hunt:not([hidden])){min-height:100vh;background:radial-gradien
 #landing.hunt .clue h2{font-weight:400;font-size:18px;line-height:1.28;color:#f6dfb5;margin:9px 0 5px}
 #landing.hunt .hint{font-size:14px;color:#edd3a6;margin:.3em 0}
 #landing.hunt .status{font-size:13px;color:#d8bc8e;margin:.4em 0}
-#landing.hunt #hunt-options{display:grid;gap:5px;margin:9px 0}
-#landing.hunt #hunt-options button{min-height:40px;text-align:left;background:#2d130f;font-size:14px;padding:7px 10px}
-#landing.hunt #hunt-options button:hover{border-color:#f2ce94}
-#landing.hunt #hunt-options .answer-key{border-color:#f0cc8a;background:#164642;color:#fceac2}
-#landing.hunt .poster.reference-only{cursor:default}
 #landing.hunt .actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:7px}
 #landing.hunt .actions button{font-size:13px;padding:6px 9px;min-height:32px}
 #landing.hunt button.poster{position:relative;width:100%;max-width:450px;display:block;margin:0 auto;border:1px solid #a97b3e;padding:0;background:#290b07;box-shadow:0 10px 28px #160604;cursor:crosshair;text-align:left}
@@ -162,8 +157,8 @@ body:has(#birthday-welcome:not([hidden])) {
 <header class="hunt-header"><div class="eyebrow">Chautisa Yantra · Poster Hunt</div><h1 id="hunt-title" tabindex="-1">Hidden Harmonies</h1><p>Follow the clues to find what’s hidden in the artwork.</p><button id="open" type="button">Skip hunt · Read the book</button></header>
 <div class="layout">
 <section class="clue" aria-label="Active clue">
-<div class="statusline"><span id="hunt-clue-number" class="clue-number" aria-live="polite">Clue 1 of 8</span><div class="counter"><progress max="8" value="0" aria-label="Clues explored"></progress><span id="hunt-count">0 of 8 explored</span></div></div>
-<h2 id="hunt-prompt"></h2><div id="hunt-options" role="group" aria-labelledby="hunt-prompt" hidden></div><p id="hunt-hint" class="hint" hidden></p><p id="hunt-status" class="status" role="status"></p>
+<div class="statusline"><span id="hunt-clue-number" class="clue-number" aria-live="polite">Clue 1 of 7</span><div class="counter"><progress max="7" value="0" aria-label="Clues explored"></progress><span id="hunt-count">0 of 7 explored</span></div></div>
+<h2 id="hunt-prompt"></h2><p id="hunt-hint" class="hint" hidden></p><p id="hunt-status" class="status" role="status"></p>
 <div class="actions"><button id="hunt-hint-btn" class="secondary">Hint</button><button id="hunt-show" class="secondary">Show me</button></div>
 <div class="clue-nav" role="group" aria-label="Clue navigation"><button id="hunt-prev" class="secondary" type="button" disabled>Previous clue</button><button id="hunt-next" type="button">Next clue</button></div>
 <div id="hunt-result" class="explanation" hidden></div>
@@ -362,7 +357,6 @@ function move(d){pos=Math.max(0,Math.min(pages.length-1,pos+d*step()));render()}
 const root=document.querySelector('#landing.hunt');
 const clues=[
 {q:"Four at a time, in more than one direction. Where do they keep reaching the same total?",h:"Look for a pattern made of sixteen squares.",a:"The magic square",e:"Its rows, columns and diagonals all total 34.",r:[[184,164,442,442]]},
-{q:"Trace Patāka → Tripatāka → Ardhapatāka → Kartarīmukha on the poster. Which columns do they land in, counting from the left?",h:"The gestures are numbered १, २, ३ and ४. Follow those numbers in order.",a:"A path through the Yantra",e:"The first four hastas descend one row at a time, landing in columns 3 → 1 → 2 → 4.",choices:["3 → 2 → 4 → 1","3 → 1 → 2 → 4","2 → 1 → 3 → 4"],correct:1,r:[1,2,3,4].map(n=>{const i=nums.indexOf(n);return [194+(i%4)*108,173+Math.floor(i/4)*108,100,100];})},
 {q:"Find the same moment of movement twice, high in gold.",h:"Look above the elephants.",a:"The two gold dancers",e:"They embody Daṇḍapakṣa, the thirty-fourth karaṇa.",r:[[20,300,72,140],[719,300,72,140]]},
 {q:"A matching pair, with exactly half the answer on each. Where has the number blossomed?",h:"Look over the two gold dancers’ heads.",a:"The rosettes",e:"Each has 17 petals: 17 + 17 = 34.",r:[[35,260,38,40],[736,260,38,40]]},
 {q:"Two neighbours in a counting sequence are hidden in the ornament. Where might you count them?",h:"Look for lotus buds on two saddles.",a:"The Fibonacci elephants",e:"Count 13 lotus buds on the left saddle and 21 on the right: 13 + 21 = 34.",r:[[18,503,83,96],[711,503,83,96]]},
@@ -371,36 +365,29 @@ const clues=[
 {q:"One last birthday message is written in a pattern a camera can read. Where is it?",h:"Look for a lotus wreath near the foot of the poster.",a:"The birthday message",e:"The wreath frames the QR that leads to Hidden Harmonies.",r:[[331,868,148,111]]}
 ];
 const number=root.querySelector('#hunt-clue-number'),previous=root.querySelector('#hunt-prev'),next=root.querySelector('#hunt-next'),prompt=root.querySelector('#hunt-prompt'),hint=root.querySelector('#hunt-hint'),status=root.querySelector('#hunt-status'),result=root.querySelector('#hunt-result'),marks=root.querySelector('.marks'),poster=root.querySelector('.poster'),counter=root.querySelector('#hunt-count'),progress=root.querySelector('progress');
-const options=root.querySelector('#hunt-options');
-const tapLabel=poster.getAttribute('aria-label');
-let active=0,seen=new Map();try{seen=new Map(JSON.parse(sessionStorage.getItem('hh-hunt-v1')||'[]'));}catch{}
+const storageKey='hh-hunt-v2';
+let active=0,seen=new Map();
+try{
+ const current=sessionStorage.getItem(storageKey);
+ const old=sessionStorage.getItem('hh-hunt-v1');
+ if(current!==null)seen=new Map(JSON.parse(current));
+ else if(old!==null){
+   seen=new Map(JSON.parse(old).filter(([i])=>i===0||(i>=2&&i<=7)).map(([i,why])=>[i===0?0:i-1,why]));
+   sessionStorage.setItem(storageKey,JSON.stringify([...seen]));
+ }
+ if(old!==null)sessionStorage.removeItem('hh-hunt-v1');
+}catch{}
 function paint(){
  number.textContent='Clue '+(active+1)+' of '+clues.length;previous.disabled=active===0;next.textContent=active===clues.length-1?'Go to the book':'Next clue';prompt.textContent=clues[active].q;hint.hidden=true;root.querySelector('#hunt-hint-btn').textContent='Hint';
- counter.textContent=seen.size+' of '+clues.length+' explored';progress.value=seen.size;marks.replaceChildren();marks.dataset.lit='false';result.hidden=true;
- const choices=clues[active].choices;
- options.replaceChildren();options.hidden=!choices;
- poster.classList.toggle('reference-only',Boolean(choices));
- poster.tabIndex=choices?-1:0;
- poster.setAttribute('aria-label',choices?'Poster artwork, a reference for the hasta sequence.':tapLabel);
- status.textContent=choices?'Choose a sequence.':'Tap a spot on the poster.';
- if(choices) choices.forEach((label,i)=>{
-   const button=document.createElement('button');button.type='button';button.textContent=label;
-   button.onclick=()=>{
-     if(i===clues[active].correct)show('found');
-     else if(!seen.has(active))status.textContent='Not quite. Try another sequence, or ask for a hint.';
-   };
-   options.append(button);
- });
+ counter.textContent=seen.size+' of '+clues.length+' explored';progress.value=seen.size;marks.replaceChildren();marks.dataset.lit='false';result.hidden=true;status.textContent='Tap a spot on the poster.';
  if(seen.has(active))show(seen.get(active));}
 function show(why){
- const found=clues[active];seen.set(active,why);try{sessionStorage.setItem('hh-hunt-v1',JSON.stringify([...seen]));}catch{}
- status.textContent=found.choices ? (why==='found'?'That’s right.':'Here’s the sequence.') : (why==='found'?'You found it.':'Here’s where it’s hidden.');
- if(found.choices) options.children[found.correct].classList.add('answer-key');marks.replaceChildren();marks.dataset.lit=found.r.length<4?'true':'false';
+ const found=clues[active];seen.set(active,why);try{sessionStorage.setItem(storageKey,JSON.stringify([...seen]));}catch{}
+ status.textContent=why==='found'?'You found it.':'Here’s where it’s hidden.';marks.replaceChildren();marks.dataset.lit=found.r.length<4?'true':'false';
  for(const [x,y,w,h] of found.r){const m=document.createElement('span');m.className='mark';Object.assign(m.style,{left:x/8.1+'%',top:y/10.8+'%',width:w/8.1+'%',height:h/10.8+'%'});marks.append(m);}
  result.innerHTML='<strong>'+found.a+'</strong><p>'+found.e+'</p>';result.hidden=false;counter.textContent=seen.size+' of '+clues.length+' explored';progress.value=seen.size;
 }
 poster.onclick=e=>{
- if(clues[active].choices)return;
  if(e.detail===0){show('shown');return;}
  const b=poster.querySelector('img').getBoundingClientRect(),x=(e.clientX-b.left)/b.width*810,y=(e.clientY-b.top)/b.height*1080;
  const pad=Math.min(14,810/b.width*6);
@@ -414,7 +401,7 @@ next.onclick=()=>{
  if(active===clues.length-1){root.querySelector('#open').click();return;}
  active++;paint();
 };
-root.querySelector('#hunt-reset').onclick=()=>{seen.clear();active=0;try{sessionStorage.removeItem('hh-hunt-v1')}catch{}paint();};paint();
+root.querySelector('#hunt-reset').onclick=()=>{seen.clear();active=0;try{sessionStorage.removeItem(storageKey);sessionStorage.removeItem('hh-hunt-v1')}catch{}paint();};paint();
 
  const opener=root.querySelector('#open');
  root.querySelector('#hunt-read-more').addEventListener('click',e=>{e.preventDefault();opener.click();});
