@@ -53,7 +53,11 @@ body:has(#landing.hunt:not([hidden])){min-height:100vh;background:radial-gradien
 #landing.hunt .layout{display:grid;gap:12px;align-items:start}
 #landing.hunt .clue{min-width:0;background:linear-gradient(124deg,#3e1b10,#34130f);border:1px solid #9c6b36;padding:12px 13px;box-shadow:0 6px 22px #15050455}
 #landing.hunt .statusline{display:flex;align-items:center;justify-content:space-between;gap:7px}
-#landing.hunt .statusline select{min-width:0;padding:6px 9px;font-size:13px}
+#landing.hunt .clue-number{font-size:12px;font-weight:bold;color:#f8dda6;letter-spacing:.06em;white-space:nowrap}
+#landing.hunt .clue-nav{display:flex;justify-content:space-between;gap:8px;margin:9px 0 0;padding:9px 0 0;border-top:1px solid #a4744170}
+#landing.hunt .clue-nav button{font-size:13px;padding:6px 9px;min-height:38px}
+#landing.hunt .clue-nav button:disabled{opacity:.5;cursor:default}
+@media(min-width:720px){#landing.hunt .clue-nav button{font-size:15px;min-height:42px}}
 #landing.hunt .counter{display:flex;align-items:center;gap:5px;font-size:12px;color:#f3cf8d}
 #landing.hunt progress{width:46px;height:5px;accent-color:#e4ba78}
 #landing.hunt .clue h2{font-weight:400;font-size:18px;line-height:1.28;color:#f6dfb5;margin:9px 0 5px}
@@ -83,19 +87,86 @@ body:has(#landing.hunt:not([hidden])){min-height:100vh;background:radial-gradien
  #landing.hunt .actions button{padding:6px 11px}
 }
 
-</style></head><body><main id="landing" class="hunt">
-<header class="hunt-header"><div class="eyebrow">Chautisa Yantra · Poster Hunt</div><h1>Hidden Harmonies</h1><p>Pick a clue. Tap the place you think it’s hiding.</p><button id="open" type="button">Skip hunt · Read the book</button></header>
+/* Birthday welcome. The hunt and the book keep their existing styles. */
+body:has(#birthday-welcome:not([hidden])) {
+  background:radial-gradient(ellipse at 50% 26%,#52241b 0%,#30110d 52%,#210807 100%);
+}
+#birthday-welcome{
+  min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:24px 18px;
+  font:17px/1.55 Georgia,serif;
+}
+#birthday-welcome .welcome-card{
+  position:relative;isolation:isolate;width:min(100%,650px);text-align:center;
+  border:1px solid #ae7d48;box-shadow:0 0 0 4px #2b100c,0 0 0 5px #9a643c,0 20px 65px #100302aa;
+  background:radial-gradient(ellipse at 50% 18%,#5b281c 0%,#381610 55%,#2b100c 100%);
+  padding:clamp(26px,6vw,50px) clamp(18px,9vw,86px) clamp(25px,6vw,46px);
+}
+#birthday-welcome .welcome-card::before{content:"";position:absolute;inset:9px;border:1px solid #a874445e;pointer-events:none}
+#birthday-welcome .welcome-corner{border:solid #e1b675;border-width:1px 0 0 1px;position:absolute;width:33px;height:33px;top:8px;left:8px;pointer-events:none}
+#birthday-welcome .welcome-corner.tr{left:auto;right:8px;transform:rotate(90deg)}
+#birthday-welcome .welcome-corner.bl{top:auto;bottom:8px;transform:rotate(-90deg)}
+#birthday-welcome .welcome-corner.br{top:auto;bottom:8px;left:auto;right:8px;transform:rotate(180deg)}
+#birthday-welcome .welcome-kicker{
+  display:flex;align-items:center;justify-content:center;gap:10px;letter-spacing:.23em;text-transform:uppercase;
+  font-size:11px;color:#e4ba7c;
+}
+#birthday-welcome .welcome-kicker::before,#birthday-welcome .welcome-kicker::after{content:"";width:19px;height:1px;background:#a87140}
+#birthday-welcome .welcome-lotus{margin:16px auto 1px;color:#e2b46d;filter:drop-shadow(0 0 10px #dba85b44)}
+#birthday-welcome .welcome-lotus svg{width:clamp(67px,16vw,86px);height:auto;display:block;margin:auto}
+#birthday-welcome h1{
+  color:#f7dda6;font-weight:400;font-size:clamp(32px,7.6vw,57px);line-height:1.09;margin:12px 0 18px;
+  text-wrap:balance;
+}
+#birthday-welcome h1 em{font-weight:400;color:#e6b779}
+#birthday-welcome .welcome-letter{margin:0 auto;max-width:29em;color:#f3dfbd;font-size:clamp(16px,4.2vw,20px);text-wrap:balance}
+#birthday-welcome .welcome-invite{margin:12px auto 0;max-width:26em;color:#dfbf93;font-size:clamp(14px,3.8vw,16px);text-wrap:pretty}
+#birthday-welcome .welcome-actions{display:grid;justify-items:center;gap:8px;margin-top:23px}
+#birthday-welcome #welcome-start{min-height:44px;padding:9px 18px;border-color:#c99c5e;background:#174945;color:#fce5b3;min-width:154px}
+#birthday-welcome #welcome-start span{margin-left:7px}
+#birthday-welcome #welcome-read{
+  border:0;background:transparent;color:#efce9e;padding:8px 10px;min-height:43px;font-size:14px;
+  text-decoration:underline;text-underline-offset:3px;
+}
+#birthday-welcome button:hover{filter:brightness(1.16)}
+#landing.hunt .welcome-return{display:block;width:max-content;margin:0 auto 8px;font-size:12px;color:#efce9e;text-underline-offset:3px;}
+@media(min-width:720px){#landing.hunt .welcome-return{margin:0 0 7px}}
+
+</style></head><body><main id="birthday-welcome" aria-labelledby="welcome-title">
+  <div class="welcome-card">
+    <div class="welcome-corner tl" aria-hidden="true"></div><div class="welcome-corner tr" aria-hidden="true"></div>
+    <div class="welcome-corner bl" aria-hidden="true"></div><div class="welcome-corner br" aria-hidden="true"></div>
+    <div class="welcome-kicker"><span>For Priyanka</span></div>
+    <div class="welcome-lotus" aria-hidden="true">
+      <svg width="86" height="63" viewBox="0 0 100 70" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M50 7C41 15 34 23 36 36c1 9 7 15 14 21 7-6 13-12 14-21C66 23 59 15 50 7Z" fill="#e9b865" fill-opacity=".09"/>
+        <path d="M50 7C41 15 34 23 36 36c1 9 7 15 14 21 7-6 13-12 14-21C66 23 59 15 50 7ZM49 57c-17-3-29-14-32-34 9 2 16 5 20 10M51 57c17-3 29-14 32-34-9 2-16 5-20 10M49 58C30 62 14 56 6 42c8 0 16 2 22 6M51 58c19 4 35-2 43-16-8 0-16 2-22 6M50 54V25m-13 40h26" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="50" cy="2" r="1.6" fill="currentColor"/>
+      </svg>
+    </div>
+    <h1 id="welcome-title" tabindex="-1">Happy 34th birthday,<br><em>my love.</em></h1>
+    <p class="welcome-letter">The gift has found its way into your hands, and the little lotus at its foot has opened a door.</p>
+    <p class="welcome-invite">Follow the numbers, gestures, and petals to find the harmonies tucked into your gift.</p>
+    <div class="welcome-actions">
+      <button id="welcome-start" type="button">Begin the hunt <span aria-hidden="true">→</span></button>
+      <button id="welcome-read" type="button">Go straight to the book</button>
+    </div>
+  </div>
+</main>
+<main id="landing" class="hunt" hidden>
+<a class="welcome-return" href="#welcome">← Birthday welcome</a>
+<header class="hunt-header"><div class="eyebrow">Chautisa Yantra · Poster Hunt</div><h1 id="hunt-title" tabindex="-1">Hidden Harmonies</h1><p>Pick a clue. Tap the place you think it’s hiding.</p><button id="open" type="button">Skip hunt · Read the book</button></header>
 <div class="layout">
 <section class="clue" aria-label="Active clue">
-<div class="statusline"><select id="hunt-clue" aria-label="Choose clue"></select><div class="counter"><progress max="8" value="0" aria-label="Clues explored"></progress><span id="hunt-count">0 of 8 explored</span></div></div>
+<div class="statusline"><span id="hunt-clue-number" class="clue-number" aria-live="polite">Clue 1 of 8</span><div class="counter"><progress max="8" value="0" aria-label="Clues explored"></progress><span id="hunt-count">0 of 8 explored</span></div></div>
 <h2 id="hunt-prompt"></h2><p id="hunt-hint" class="hint" hidden></p><p id="hunt-status" class="status" role="status"></p>
-<div class="actions"><button id="hunt-hint-btn" class="secondary">Hint</button><button id="hunt-show" class="secondary">Show me</button><button id="hunt-next">Next clue</button></div>
+<div class="actions"><button id="hunt-hint-btn" class="secondary">Hint</button><button id="hunt-show" class="secondary">Show me</button></div>
+<div class="clue-nav" role="group" aria-label="Clue navigation"><button id="hunt-prev" class="secondary" type="button" disabled>Previous clue</button><button id="hunt-next" type="button">Next clue</button></div>
 <div id="hunt-result" class="explanation" hidden></div>
 </section>
 <button class="poster" type="button" aria-label="Poster artwork. Tap where you think the clue is hidden, or press Enter to show its location."><img id="hunt-poster-img" src="assets/reveal-poster.webp" width="1500" height="2000" alt="The Chautisa Yantra birthday poster, with golden temple niches and a central grid"><span class="marks" aria-hidden="true"></span></button>
 <p id="hunt-unavailable" class="status" role="status" hidden>The poster couldn’t load. You can still use “Show me” or read the book.</p><div class="foot"><a id="hunt-read-more" href="#book">Skip hunt · Read the book</a><button id="hunt-reset" type="button" class="secondary">Start over</button></div>
 </div>
-</main><main id="book" hidden><nav><button id="home">Cover artwork</button><select id="toc" aria-label="Choose chapter"></select><span id="progress"></span></nav><div id="spread" aria-live="polite"></div><nav><button id="prev">← Previous</button><button id="next">Next →</button></nav></main><script>
+</main><main id="book" hidden><nav><button id="home" type="button">Poster hunt</button><select id="toc" aria-label="Choose chapter"></select><span id="progress"></span></nav><div id="spread" aria-live="polite"></div><nav><button id="prev">← Previous</button><button id="next">Next →</button></nav></main><script>
 const nums=[7,12,1,14,2,13,8,11,16,3,10,5,9,6,15,4],names=['Patāka','Tripatāka','Ardhapatāka','Kartarīmukha','Mayūra','Ardhacandra','Arāla','Śukatuṇḍa','Muṣṭi','Śikhara','Kapittha','Kaṭakāmukha','Sūcī','Candrakalā','Padmakośa','Sarpaśīrṣa'];
 const groups={Rows:Array.from({length:4},(_,r)=>Array.from({length:4},(_,c)=>4*r+c)),Columns:Array.from({length:4},(_,c)=>Array.from({length:4},(_,r)=>4*r+c)),Diagonals:[...Array.from({length:4},(_,i)=>Array.from({length:4},(_,r)=>4*r+(i+r)%4)),...Array.from({length:4},(_,i)=>Array.from({length:4},(_,r)=>4*r+(i-r+4)%4))],Corners:[[0,3,12,15]],Centre:[[5,6,9,10]],'2×2 Squares':[0,1,2,4,6,8,9,10,3,7,11,12,13,14].map(a=>{let r=Math.floor(a/4),c=a%4;return[a,4*r+(c+1)%4,4*((r+1)%4)+c,4*((r+1)%4)+(c+1)%4]}),'Complementary Pairs':Array.from({length:8},(_,i)=>[i,8+(i%4+2)%4+4*Math.floor(i/4)])};
 const f=s=>'<div class="formula">'+s+'</div>',p=s=>'<p>'+s+'</p>',v=s=>'<div class="verse">'+s+'</div>';
@@ -294,11 +365,10 @@ const clues=[
 {q:"Three names are woven into a verse. Where would you read them?",h:"Start with the first line, then look at the final couplet.",a:"The verse",e:"Listen for the names in saṅkhyā, Priyaṅke and abhinandanam.",r:[[321,693,170,29],[321,829,168,31]]},
 {q:"One last birthday message is written in a pattern a camera can read. Where is it?",h:"Look for a lotus wreath near the foot of the poster.",a:"The birthday message",e:"The wreath frames the QR that leads to Hidden Harmonies.",r:[[331,868,148,111]]}
 ];
-const sel=root.querySelector('#hunt-clue'),prompt=root.querySelector('#hunt-prompt'),hint=root.querySelector('#hunt-hint'),status=root.querySelector('#hunt-status'),result=root.querySelector('#hunt-result'),marks=root.querySelector('.marks'),poster=root.querySelector('.poster'),counter=root.querySelector('#hunt-count'),progress=root.querySelector('progress');
+const number=root.querySelector('#hunt-clue-number'),previous=root.querySelector('#hunt-prev'),next=root.querySelector('#hunt-next'),prompt=root.querySelector('#hunt-prompt'),hint=root.querySelector('#hunt-hint'),status=root.querySelector('#hunt-status'),result=root.querySelector('#hunt-result'),marks=root.querySelector('.marks'),poster=root.querySelector('.poster'),counter=root.querySelector('#hunt-count'),progress=root.querySelector('progress');
 let active=0,seen=new Map();try{seen=new Map(JSON.parse(sessionStorage.getItem('hh-hunt-v1')||'[]'));}catch{}
-clues.forEach((_,i)=>sel.add(new Option('Clue '+(i+1),String(i))));
 function paint(){
- sel.value=String(active);prompt.textContent=clues[active].q;hint.hidden=true;root.querySelector('#hunt-hint-btn').textContent='Hint';
+ number.textContent='Clue '+(active+1)+' of '+clues.length;previous.disabled=active===0;next.textContent=active===clues.length-1?'Go to the book':'Next clue';prompt.textContent=clues[active].q;hint.hidden=true;root.querySelector('#hunt-hint-btn').textContent='Hint';
  counter.textContent=seen.size+' of '+clues.length+' explored';progress.value=seen.size;marks.replaceChildren();marks.dataset.lit='false';result.hidden=true;status.textContent='Tap a spot on the poster.';
  if(seen.has(active))show(seen.get(active));}
 function show(why){
@@ -314,9 +384,13 @@ poster.onclick=e=>{
  if(clues[active].r.some(([l,t,w,h])=>x>=l-pad&&x<=l+w+pad&&y>=t-pad&&y<=t+h+pad))show('found');
  else if(!seen.has(active))status.textContent='Not quite. Try another spot, or ask for a hint.';
 };
-sel.onchange=()=>{active=Number(sel.value);paint();};
 root.querySelector('#hunt-hint-btn').onclick=e=>{hint.textContent=clues[active].h;hint.hidden=!hint.hidden;e.currentTarget.textContent=hint.hidden?'Hint':'Hide hint';};
-root.querySelector('#hunt-show').onclick=()=>show('shown');root.querySelector('#hunt-next').onclick=()=>{active=(active+1)%clues.length;paint();};
+root.querySelector('#hunt-show').onclick=()=>show('shown');
+previous.onclick=()=>{if(active>0){active--;paint();if(previous.disabled)next.focus({preventScroll:true});}};
+next.onclick=()=>{
+ if(active===clues.length-1){root.querySelector('#open').click();return;}
+ active++;paint();
+};
 root.querySelector('#hunt-reset').onclick=()=>{seen.clear();active=0;try{sessionStorage.removeItem('hh-hunt-v1')}catch{}paint();};paint();
 
  const opener=root.querySelector('#open');
@@ -329,4 +403,38 @@ root.querySelector('#hunt-reset').onclick=()=>{seen.clear();active=0;try{session
  if(img.complete&&!img.naturalWidth)unavailable();
 
 })();
+</script><script>
+(() => {
+  const introduction=document.querySelector('#birthday-welcome');
+  const hunt=document.querySelector('#landing');
+  const book=document.querySelector('#book');
+  const read=document.querySelector('#open');
+  const home=document.querySelector('#home');
+  const renderBook=read.onclick;
+  const views={welcome:introduction,hunt,book};
+  const hashes={welcome:'#welcome',hunt:'#hunt',book:'#book'};
+  const fromHash=()=>location.hash==='#hunt'?'hunt':location.hash==='#book'?'book':'welcome';
+  function display(next,focus){
+    if(next==='book'){
+      introduction.hidden=true;
+      if(book.hidden)renderBook();
+      if(focus)home.focus({preventScroll:true});
+    }else{
+      for(const [key,el] of Object.entries(views))el.hidden=key!==next;
+      if(focus) (next==='welcome'?document.querySelector('#welcome-title'):document.querySelector('#hunt-title')).focus({preventScroll:true});
+    }
+    scrollTo(0,0);
+  }
+  function go(next){
+    if(location.hash===hashes[next]) display(next,true);
+    else location.hash=hashes[next];
+  }
+  read.onclick=()=>go('book');
+  home.onclick=()=>go('hunt');
+  document.querySelector('#welcome-start').onclick=()=>go('hunt');
+  document.querySelector('#welcome-read').onclick=()=>go('book');
+  addEventListener('hashchange',()=>display(fromHash(),true));
+  display(fromHash(),false);
+})();
+
 </script></body></html>
